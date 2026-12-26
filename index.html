@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="wave">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 26 — مختبر الاهتزازات الميكانيكية وديناميكا الدوّارات | Mechanical Vibrations &amp; Rotordynamics Lab</title>
+<meta name="description" content="Interactive bilingual mechanical vibrations and rotordynamics lab: SDOF free and damped response, harmonic and base excitation transmissibility and isolation, two-degree-of-freedom modes and dynamic absorber, beam natural frequencies and mode shapes, Jeffcott rotor critical speed and unbalance response, single and two-plane balancing, strict CSV measurement analysis. Educational simplified models, labelled. Developer Mortada.">
+<style>
+:root{--bg:#050914;--bg2:#0a1226;--card:rgba(16,28,54,.72);--card2:rgba(20,36,68,.85);--line:rgba(125,211,252,.28);--txt:#eef6ff;--mut:#a9bedd;--em:#34d399;--cy:#7dd3fc;--vi:#c084fc;--red:#ef4444;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(192,132,252,.22),transparent 60%),radial-gradient(900px 550px at 8% 0%,rgba(52,211,153,.16),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 90px;position:relative;z-index:1}
+a{color:var(--cy)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 4px}
+.brand{font-weight:800;letter-spacing:.06em;font-size:.86rem;color:var(--cy)}
+.brand small{display:block;color:var(--mut);letter-spacing:0;font-weight:600}
+.langbtns{display:flex;gap:8px}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(120deg,rgba(52,211,153,.25),rgba(125,211,252,.25),rgba(192,132,252,.28),rgba(52,211,153,.25));background-size:220% 100%;color:var(--txt);border-radius:12px;padding:9px 16px;font:inherit;font-weight:700;animation:flow 7s linear infinite;transition:transform .18s,box-shadow .18s}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(125,211,252,.28)}
+button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--em)}
+@keyframes flow{to{background-position:220% 0}}
+.hero{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(8,15,34,.78);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 42px rgba(125,211,252,.14)}
+.hero::before{content:"";position:absolute;inset:0;padding:2px;border-radius:24px;background:conic-gradient(from var(--ang,0deg),var(--em),var(--cy),var(--vi),var(--em));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinang 9s linear infinite;pointer-events:none}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spinang{to{--ang:360deg}}
+#heroCanvas{display:block;width:100%;height:300px}
+.heroTxt{padding:6px 22px 22px;text-align:center}
+h1{margin:4px 0 6px;font-size:clamp(1.7rem,5.4vw,3.1rem);line-height:1.25;background:linear-gradient(100deg,var(--em),var(--cy),var(--vi),var(--em));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 14px rgba(125,211,252,.35))}
+.sub{color:var(--mut);max-width:860px;margin:0 auto}
+.credit{font-weight:800;color:var(--em);margin-top:10px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+nav.toc a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:rgba(16,28,54,.7);font-size:.9rem;font-weight:700;transition:transform .18s,box-shadow .18s}
+nav.toc a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(52,211,153,.3)}
+section.card,.dash{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px 0;backdrop-filter:blur(14px) saturate(1.35);box-shadow:0 12px 34px rgba(0,0,0,.38);position:relative;overflow:hidden}
+section.card::before,.dash::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--cy),var(--vi),var(--em));background-size:220% 100%;animation:flow 6s linear infinite}
+h2{margin:2px 0 8px;font-size:clamp(1.2rem,3.4vw,1.6rem);display:flex;align-items:center;gap:10px}
+h2 .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(125,211,252,.14);border:1px solid var(--line)}
+h2 svg{width:24px;height:24px;stroke:var(--cy);fill:none;stroke-width:1.7;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(8deg)}}
+.desc{color:var(--mut);margin:4px 0 10px}
+.eq{direction:ltr;text-align:center;font-family:Georgia,"Times New Roman",serif;background:rgba(5,10,24,.65);border:1px dashed rgba(125,211,252,.4);border-radius:12px;padding:9px 12px;margin:10px 0;color:#d9f6ff;overflow-x:auto;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-weight:700;font-size:.92rem}
+.field .unit{color:var(--mut);font-weight:600;font-size:.82rem}
+input,select,textarea{min-width:0;background:rgba(5,10,24,.82);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+.checkrow{display:flex;align-items:center;gap:9px;font-weight:700;padding-top:24px}
+.checkrow input{width:20px;height:20px;accent-color:var(--em)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.res{background:var(--card2);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:10px 13px}
+.res .k{color:var(--mut);font-size:.86rem;font-weight:700}
+.res .v{font-size:1.22rem;font-weight:800;background:linear-gradient(100deg,#a7f3d0,var(--cy),#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word}
+.res .u{color:var(--mut);font-size:.82rem;font-weight:700}
+.warn{border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.1);color:#fde68a;border-radius:12px;padding:9px 13px;margin:10px 0}
+.warn:empty{display:none}
+.note{color:var(--mut);font-size:.92rem;border-inline-start:3px solid var(--vi);padding-inline-start:11px;margin:10px 0}
+canvas.chart{display:block;width:100%;height:230px;background:rgba(5,10,24,.55);border:1px solid rgba(125,211,252,.2);border-radius:14px;margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px;margin:12px 0}
+.kpi{background:var(--card2);border:1px solid rgba(125,211,252,.25);border-radius:16px;padding:12px;position:relative;overflow:hidden;animation:pulseGlow 4.5s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:1.2s}.kpi:nth-child(3n+1){animation-delay:2.1s}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(125,211,252,0)}50%{box-shadow:0 0 20px rgba(125,211,252,.32)}}
+.kpi .k{color:var(--mut);font-size:.82rem;font-weight:800;min-height:2.4em}
+.kpi .v{font-size:1.28rem;font-weight:900;background:linear-gradient(100deg,#a7f3d0,var(--cy),#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word}
+.kpi .u{color:var(--mut);font-size:.8rem;font-weight:700}
+.kpi.changed{animation:kpiPop .65s ease}
+@keyframes kpiPop{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+.log{background:rgba(5,10,24,.6);border:1px solid rgba(125,211,252,.2);border-radius:14px;padding:10px 16px;max-height:170px;overflow:auto}
+.log li{margin:4px 0;color:var(--mut);font-size:.92rem}
+.log time{color:var(--cy);font-weight:700}
+.bars{margin:12px 0;display:grid;gap:9px}
+.barRow{display:grid;grid-template-columns:minmax(120px,220px) 1fr minmax(86px,auto);gap:10px;align-items:center;font-size:.9rem}
+.barTrack{height:18px;background:rgba(5,10,24,.75);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.barFill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--em),var(--cy),var(--vi));background-size:200% 100%;animation:flow 5s linear infinite;transition:width .5s ease;min-width:0}
+.tblWrap{overflow-x:auto;border:1px solid rgba(125,211,252,.22);border-radius:14px;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.9rem}
+th,td{padding:7px 10px;border-bottom:1px solid rgba(125,211,252,.15);text-align:end;white-space:nowrap}
+th{color:var(--cy);background:rgba(10,20,44,.85)}
+textarea{min-height:130px;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:16px}
+.btnRow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);text-align:center}
+footer .big{color:var(--txt);font-weight:800}
+.heroTxt a,footer a{text-decoration:underline;text-underline-offset:3px}
+.skip{position:absolute;inset-inline-start:10px;top:-60px;z-index:80;background:#0a1226;padding:10px 16px;border-radius:10px}
+.skip:focus{top:10px}
+/* Sabouna AI */
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 12px 30px rgba(239,68,68,.5);z-index:60;display:grid;place-items:center;padding:0;animation:none}
+#sabBtn:hover{transform:scale(1.07)}
+.eyes{display:flex;gap:11px}
+.eye{width:15px;height:19px;background:#fff;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.pupil{width:7px;height:9px;background:#111827;border-radius:50%;transition:transform .08s linear}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:16px;width:min(92vw,390px);max-height:min(72vh,600px);display:none;flex-direction:column;background:rgba(8,15,34,.97);border:1px solid var(--line);border-radius:20px;z-index:61;box-shadow:0 22px 55px rgba(0,0,0,.6);overflow:hidden}
+#sabPanel.open{display:flex;animation:sabIn .3s ease}
+@keyframes sabIn{from{opacity:.35;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+#sabHead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(100deg,rgba(239,68,68,.35),rgba(192,132,252,.3));font-weight:900}
+#sabClose{padding:8px 14px;min-height:42px;min-width:44px;border-radius:9px}
+#sabQuick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 2px}
+#sabQuick button{font-size:.82rem;padding:10px 12px;min-height:42px;border-radius:999px}
+#sabMsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:150px}
+.msg{max-width:88%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:rgba(52,211,153,.24);border:1px solid rgba(52,211,153,.45)}
+.msg.bot{align-self:flex-start;background:rgba(125,211,252,.15);border:1px solid rgba(125,211,252,.35)}
+#sabForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#sabForm input{flex:1}
+@media (max-width:560px){
+ .wrap{padding:10px 9px 90px}
+ #heroCanvas{height:292px}
+ .kpis{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+ .barRow{grid-template-columns:1fr;gap:4px}
+ section.card,.dash{padding:14px 12px}
+ .checkrow{padding-top:2px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+canvas.chart.orbit{height:340px}
+@media (forced-colors:active){
+ h1,.res .v,.kpi .v{color:CanvasText;background:none;-webkit-background-clip:border-box;background-clip:border-box;filter:none}
+}
+</style>
+<style>
+.tblwrap{overflow-x:auto}.warn{color:var(--amber);font-weight:700}.ok{color:var(--em);font-weight:700}.note{color:var(--mut);font-size:.92rem}
+.eq{font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left;background:rgba(5,9,20,.55);border:1px solid var(--line);border-radius:12px;padding:10px 14px;overflow-x:auto;white-space:nowrap}
+canvas.plot{width:100%;height:260px;display:block;background:rgba(5,9,20,.45);border:1px solid var(--line);border-radius:14px}
+@media(max-width:560px){canvas.plot{height:220px}#heroCanvas{height:230px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#dashboard" data-ar="تخطَّ إلى لوحة التحكم" data-en="Skip to dashboard">تخطَّ إلى لوحة التحكم</a>
+<main class="wrap">
+<div class="topbar"><div class="brand">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS<small data-ar="LAB 26 — الاهتزازات الميكانيكية وديناميكا الدوّارات" data-en="LAB 26 — Mechanical Vibrations &amp; Rotordynamics">LAB 26</small></div>
+<div class="langbtns" role="group" aria-label="Language / اللغة"><button type="button" id="langAr" aria-pressed="true">العربية</button><button type="button" id="langEn" aria-pressed="false">English</button></div></div>
+<header class="hero"><canvas id="heroCanvas" aria-hidden="true"></canvas><div class="heroTxt">
+<h1 data-ar="مختبر الاهتزازات الميكانيكية وديناميكا الدوّارات" data-en="Mechanical Vibrations &amp; Rotordynamics Lab">مختبر الاهتزازات الميكانيكية وديناميكا الدوّارات</h1>
+<p class="sub" data-ar="مختبر جامعي تفاعلي: درجة حرية واحدة ودرجتان، إثارة توافقية وقاعدة متحركة وعزل اهتزاز، عوارض وأشكال أنماط، دوّار Jeffcott وسرعة حرجة، موازنة أحادية وثنائية المستوى، وتحليل قياس CSV حقيقي — بحسابات صحيحة وحدود نموذج موثقة ونماذج مبسطة موسومة صراحة." data-en="An interactive university lab: single and two degree-of-freedom systems, harmonic and base excitation with vibration isolation, beams and mode shapes, Jeffcott rotor critical speed, single and two-plane balancing, and real CSV measurement analysis — with correct mathematics, documented model limits and explicitly labelled simplified models.">مختبر جامعي تفاعلي: درجة حرية واحدة ودرجتان، إثارة توافقية وقاعدة متحركة وعزل اهتزاز، عوارض وأشكال أنماط، دوّار Jeffcott وسرعة حرجة، موازنة أحادية وثنائية المستوى، وتحليل قياس CSV حقيقي — بحسابات صحيحة وحدود نموذج موثقة ونماذج مبسطة موسومة صراحة.</p>
+<p class="credit"><span data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</span> · Developer: MURTAZA</p>
+<p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة للمختبرات" data-en="Unified labs platform">المنصة الموحدة للمختبرات</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a> · <a href="https://github.com/Murtaza-omr/lab-mechanical-vibrations" data-ar="المستودع" data-en="Repository">المستودع</a></p>
+</div></header>
+
+<section class="dash" id="dashboard" tabindex="-1"><h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></span><span data-ar="لوحة التحكم الحية" data-en="Live dashboard">لوحة التحكم الحية</span></h2><p class="desc" data-ar="14 مؤشراً محسوباً فوراً من مدخلاتك الحية في كل الأقسام أدناه — غيّر أي قيمة وستتحدث اللوحة والرسوم مباشرة." data-en="14 indicators computed instantly from your live inputs in every section below — change any value and the dashboard and plots update immediately.">14 مؤشراً محسوباً فوراً من مدخلاتك الحية في كل الأقسام أدناه — غيّر أي قيمة وستتحدث اللوحة والرسوم مباشرة.</p><div class="kpis"><div class="kpi"><div class="k" data-ar="التردد الطبيعي SDOF" data-en="SDOF natural frequency">التردد الطبيعي SDOF</div><div class="v" id="kFn">—</div><div class="u">Hz</div></div><div class="kpi"><div class="k" data-ar="نسبة التخميد ζ" data-en="Damping ratio ζ">نسبة التخميد ζ</div><div class="v" id="kZeta">—</div><div class="u">—</div></div><div class="kpi"><div class="k" data-ar="التردد المخمّد ωd" data-en="Damped frequency ωd">التردد المخمّد ωd</div><div class="v" id="kWd">—</div><div class="u">rad/s</div></div><div class="kpi"><div class="k" data-ar="التناقص اللوغاريتمي δ" data-en="Log decrement δ">التناقص اللوغاريتمي δ</div><div class="v" id="kDelta">—</div><div class="u">—</div></div><div class="kpi"><div class="k" data-ar="زمن الاستقرار 2% تقريبي" data-en="Settling time 2% approx.">زمن الاستقرار 2% تقريبي</div><div class="v" id="kTs">—</div><div class="u">s</div></div><div class="kpi"><div class="k" data-ar="نسبة التردد r" data-en="Frequency ratio r">نسبة التردد r</div><div class="v" id="kR">—</div><div class="u">—</div></div><div class="kpi"><div class="k" data-ar="سعة الاستجابة التوافقية" data-en="Harmonic response amplitude">سعة الاستجابة التوافقية</div><div class="v" id="kX">—</div><div class="u">mm</div></div><div class="kpi"><div class="k" data-ar="نفاذية القوة/الإزاحة" data-en="Force/displacement transmissibility">نفاذية القوة/الإزاحة</div><div class="v" id="kTR">—</div><div class="u">—</div></div><div class="kpi"><div class="k" data-ar="تردد 2DOF الأول" data-en="2DOF first frequency">تردد 2DOF الأول</div><div class="v" id="kF1">—</div><div class="u">Hz</div></div><div class="kpi"><div class="k" data-ar="تردد 2DOF الثاني" data-en="2DOF second frequency">تردد 2DOF الثاني</div><div class="v" id="kF2">—</div><div class="u">Hz</div></div><div class="kpi"><div class="k" data-ar="تردد العارضة الأول" data-en="Beam first frequency">تردد العارضة الأول</div><div class="v" id="kBeam">—</div><div class="u">Hz</div></div><div class="kpi"><div class="k" data-ar="سرعة Jeffcott الحرجة" data-en="Jeffcott critical speed">سرعة Jeffcott الحرجة</div><div class="v" id="kNc">—</div><div class="u">rpm</div></div><div class="kpi"><div class="k" data-ar="هامش الفصل عن الحرجة" data-en="Separation margin">هامش الفصل عن الحرجة</div><div class="v" id="kMargin">—</div><div class="u">%</div></div><div class="kpi"><div class="k" data-ar="كتلة تصحيح الموازنة" data-en="Balance correction mass">كتلة تصحيح الموازنة</div><div class="v" id="kBal">—</div><div class="u">g</div></div></div><div class="btnRow"><button type="button" id="expCsv" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button><button type="button" id="expJson" data-ar="تصدير JSON" data-en="Export JSON">تصدير JSON</button></div>
+<p class="note" data-ar="التصدير منظّف ضد حقن الصيغ ويحمل علم صلاحية موثقاً: valid=true فقط إذا كانت كل المدخلات الأساسية صالحة فيزيائياً." data-en="Exports are sanitised against formula injection and carry a documented validity flag: valid=true only when all core inputs are physically valid.">التصدير منظّف ضد حقن الصيغ ويحمل علم صلاحية موثقاً: valid=true فقط إذا كانت كل المدخلات الأساسية صالحة فيزيائياً.</p>
+<h3 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h3><ul class="log" id="eventLog" aria-live="polite"></ul></section><nav class="toc" aria-label="Sections / الأقسام">
+<a href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+<a href="#sdof" data-ar="درجة حرية واحدة" data-en="SDOF">درجة حرية واحدة</a>
+<a href="#harmonic" data-ar="إثارة وعزل" data-en="Excitation & isolation">إثارة وعزل</a>
+<a href="#twodof" data-ar="درجتا حرية" data-en="2DOF">درجتا حرية</a>
+<a href="#beam" data-ar="العوارض" data-en="Beams">العوارض</a>
+<a href="#jeffcott" data-ar="دوّار Jeffcott" data-en="Jeffcott rotor">دوّار Jeffcott</a>
+<a href="#balance" data-ar="الموازنة" data-en="Balancing">الموازنة</a>
+<a href="#csv" data-ar="تحليل CSV" data-en="CSV analysis">تحليل CSV</a>
+<a href="#theory" data-ar="النظرية والمراجع" data-en="Theory & references">النظرية والمراجع</a>
+</nav>
+<section class="card" id="sdof"><h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16M12 4l-4 3 8 3-8 3 8 3-4 3M5 20h14"/></svg></span><span data-ar="1) درجة حرية واحدة — اهتزاز حر مخمّد" data-en="1) Single degree of freedom — damped free vibration">1) درجة حرية واحدة — اهتزاز حر مخمّد</span></h2><p class="desc" data-ar="غيّر الكتلة والصلابة والتخميد والشروط الابتدائية وشاهد الاستجابة الزمنية والاضمحلال مباشرة." data-en="Change mass, stiffness, damping and initial conditions and watch the time response and decay live.">غيّر الكتلة والصلابة والتخميد والشروط الابتدائية وشاهد الاستجابة الزمنية والاضمحلال مباشرة.</p><div class="eq">ωn=√(k/m) · fn=ωn/2π · ζ=c/(2√(km)) · ωd=ωn√(1−ζ²) · δ=2πζ/√(1−ζ²)</div><div class="ctl"><div class="field"><label for="m"><span data-ar="الكتلة m" data-en="Mass m">الكتلة m</span> <span class="unit">kg</span></label><input id="m" type="number" step="any" value="10" inputmode="decimal"></div><div class="field"><label for="k"><span data-ar="الصلابة k" data-en="Stiffness k">الصلابة k</span> <span class="unit">N/m</span></label><input id="k" type="number" step="any" value="4000" inputmode="decimal"></div><div class="field"><label for="c"><span data-ar="معامل التخميد c" data-en="Damping coefficient c">معامل التخميد c</span> <span class="unit">N·s/m</span></label><input id="c" type="number" step="any" value="20" inputmode="decimal"></div><div class="field"><label for="x0"><span data-ar="الإزاحة الابتدائية x₀" data-en="Initial displacement x₀">الإزاحة الابتدائية x₀</span> <span class="unit">mm</span></label><input id="x0" type="number" step="any" value="20" inputmode="decimal"></div><div class="field"><label for="v0"><span data-ar="السرعة الابتدائية v₀" data-en="Initial velocity v₀">السرعة الابتدائية v₀</span> <span class="unit">mm/s</span></label><input id="v0" type="number" step="any" value="0" inputmode="decimal"></div></div><div class="warn" role="alert" aria-live="polite" id="sdofWarn"></div><div class="results"><div class="res"><div class="k" data-ar="ωn التردد الطبيعي الزاوي" data-en="ωn natural angular frequency">ωn التردد الطبيعي الزاوي</div><div class="v" id="rWn">—</div><div class="u">rad/s</div></div><div class="res"><div class="k" data-ar="fn التردد الطبيعي" data-en="fn natural frequency">fn التردد الطبيعي</div><div class="v" id="rFn">—</div><div class="u">Hz</div></div><div class="res"><div class="k" data-ar="ζ نسبة التخميد" data-en="ζ damping ratio">ζ نسبة التخميد</div><div class="v" id="rZeta">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="نظام التخميد" data-en="Damping regime">نظام التخميد</div><div class="v" id="rRegime">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="ωd التردد المخمّد" data-en="ωd damped frequency">ωd التردد المخمّد</div><div class="v" id="rWd">—</div><div class="u">rad/s</div></div><div class="res"><div class="k" data-ar="δ التناقص اللوغاريتمي" data-en="δ log decrement">δ التناقص اللوغاريتمي</div><div class="v" id="rDelta">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="ts زمن الاستقرار 2% (تقريب غلاف/قطب مهيمن)" data-en="ts settling 2% (envelope/dominant-pole approx.)">ts زمن الاستقرار 2% (تقريب 4/ζωn)</div><div class="v" id="rTs">—</div><div class="u">s</div></div><div class="res"><div class="k" data-ar="الانحراف الساكن mg/k" data-en="Static deflection mg/k">الانحراف الساكن mg/k</div><div class="v" id="rStatic">—</div><div class="u">mm</div></div><div class="res"><div class="k" data-ar="أول قمة |x| خلال المحاكاة" data-en="First peak |x| in simulation">أول قمة |x| خلال المحاكاة</div><div class="v" id="rPeak">—</div><div class="u">mm</div></div></div><canvas class="chart" id="sdofPlot" role="img" aria-label="SDOF time response plot"></canvas>
+<p class="note" data-ar="الاستجابة الحرة تحليلية دقيقة لثلاثة أنظمة: ناقص التخميد (ζ&lt;1)، حرج (ζ=1)، زائد التخميد (ζ&gt;1) بصيغها المغلقة. زمن الاستقرار تقريب هندسي موسوم، لا قيمة دقيقة. النموذج خطي: نابض ومخمّد لزج مثاليان وكتلة مركزة." data-en="Free response is analytically exact for under- (ζ&lt;1), critically (ζ=1) and over-damped (ζ&gt;1) regimes in closed form. Settling time is a labelled engineering approximation. Linear model: ideal spring, viscous damper, lumped mass.">الاستجابة الحرة تحليلية دقيقة لثلاثة أنظمة: ناقص التخميد (ζ&lt;1)، حرج (ζ=1)، زائد التخميد (ζ&gt;1) بصيغها المغلقة. زمن الاستقرار تقريب هندسي موسوم، لا قيمة دقيقة. النموذج خطي: نابض ومخمّد لزج مثاليان وكتلة مركزة.</p></section>
+<section class="card" id="harmonic"><h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12c3-7 6-7 10 0s7 7 10 0"/><path d="M2 12h20" stroke-dasharray="2 3"/></svg></span><span data-ar="2) إثارة توافقية وقاعدة متحركة وعزل اهتزاز" data-en="2) Harmonic excitation, moving base & isolation">2) إثارة توافقية وقاعدة متحركة وعزل اهتزاز</span></h2><p class="desc" data-ar="يستخدم m وk وc من القسم الأول. ادرس الرنين ونسبة السعة والطور ونفاذية القوة والإزاحة." data-en="Uses m, k, c from section 1. Study resonance, amplitude ratio, phase, and force/displacement transmissibility.">يستخدم m وk وc من القسم الأول. ادرس الرنين ونسبة السعة والطور ونفاذية القوة والإزاحة.</p><div class="eq">r=ω/ωn · X=(F₀/k)/√((1−r²)²+(2ζr)²) · φ=atan2(2ζr,1−r²) · TR=√(1+(2ζr)²)/√((1−r²)²+(2ζr)²)</div><div class="ctl"><div class="field"><label for="F0"><span data-ar="سعة القوة F₀" data-en="Force amplitude F₀">سعة القوة F₀</span> <span class="unit">N</span></label><input id="F0" type="number" step="any" value="50" inputmode="decimal"></div><div class="field"><label for="fExc"><span data-ar="تردد الإثارة" data-en="Excitation frequency">تردد الإثارة</span> <span class="unit">Hz</span></label><input id="fExc" type="number" step="any" value="4" inputmode="decimal"></div><div class="field"><label for="Ybase"><span data-ar="سعة حركة القاعدة Y" data-en="Base motion amplitude Y">سعة حركة القاعدة Y</span> <span class="unit">mm</span></label><input id="Ybase" type="number" step="any" value="2" inputmode="decimal"></div></div><div class="warn" role="alert" aria-live="polite" id="harmWarn"></div><div class="results"><div class="res"><div class="k" data-ar="r نسبة التردد" data-en="r frequency ratio">r نسبة التردد</div><div class="v" id="rR">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="X سعة الإزاحة (قوة)" data-en="X displacement amplitude (force)">X سعة الإزاحة (قوة)</div><div class="v" id="rX">—</div><div class="u">mm</div></div><div class="res"><div class="k" data-ar="φ تأخر الطور" data-en="φ phase lag">φ تأخر الطور</div><div class="v" id="rPhi">—</div><div class="u">°</div></div><div class="res"><div class="k" data-ar="عامل التكبير X/(F₀/k)" data-en="Magnification X/(F₀/k)">عامل التكبير X/(F₀/k)</div><div class="v" id="rMag">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="نفاذية القوة TR" data-en="Force transmissibility TR">نفاذية القوة TR</div><div class="v" id="rTRf">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="X سعة الكتلة (قاعدة متحركة)" data-en="X mass amplitude (moving base)">X سعة الكتلة (قاعدة متحركة)</div><div class="v" id="rXbase">—</div><div class="u">mm</div></div><div class="res"><div class="k" data-ar="حالة العزل" data-en="Isolation state">حالة العزل</div><div class="v" id="rIso">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="تردد بدء العزل √2·fn" data-en="Isolation starts √2·fn">تردد بدء العزل √2·fn</div><div class="v" id="rFiso">—</div><div class="u">Hz</div></div></div><canvas class="chart" id="trPlot" role="img" aria-label="Transmissibility versus frequency ratio plot"></canvas>
+<p class="note" data-ar="نفاذية القوة لقاعدة ثابتة ونفاذية الإزاحة لقاعدة متحركة لهما الصيغة نفسها في النموذج الخطي اللزج. العزل (TR&lt;1) يبدأ فقط عند r&gt;√2 مهما كان التخميد؛ التخميد يخفض قمة الرنين لكنه يرفع النفاذية في منطقة العزل. نقطة التشغيل معلّمة على المنحنى." data-en="Force transmissibility (fixed base) and displacement transmissibility (moving base) share the same formula in the linear viscous model. Isolation (TR&lt;1) begins only at r&gt;√2 for any damping; damping lowers the resonance peak but raises transmissibility in the isolation region. The operating point is marked on the curve.">نفاذية القوة لقاعدة ثابتة ونفاذية الإزاحة لقاعدة متحركة لهما الصيغة نفسها في النموذج الخطي اللزج. العزل (TR&lt;1) يبدأ فقط عند r&gt;√2 مهما كان التخميد؛ التخميد يخفض قمة الرنين لكنه يرفع النفاذية في منطقة العزل. نقطة التشغيل معلّمة على المنحنى.</p></section>
+<section class="card" id="twodof"><h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16M12 4l-4 3 8 3-8 3 8 3-4 3M5 20h14"/></svg></span><span data-ar="3) نظام درجتي حرية وممتص اهتزاز ديناميكي" data-en="3) Two degrees of freedom & dynamic absorber">3) نظام درجتي حرية وممتص اهتزاز ديناميكي</span></h2><p class="desc" data-ar="مصفوفتا كتلة وصلابة، ترددات طبيعية وأشكال أنماط، وضبط ممتص ديناميكي." data-en="Mass and stiffness matrices, natural frequencies, mode shapes, and dynamic absorber tuning.">مصفوفتا كتلة وصلابة، ترددات طبيعية وأشكال أنماط، وضبط ممتص ديناميكي.</p><div class="eq">M=diag(m₁,m₂) · K=[[k₁+k₂,−k₂],[−k₂,k₂]] · det(K−ω²M)=0</div><div class="ctl"><div class="field"><label for="m1"><span data-ar="الكتلة m₁" data-en="Mass m₁">الكتلة m₁</span> <span class="unit">kg</span></label><input id="m1" type="number" step="any" value="10" inputmode="decimal"></div><div class="field"><label for="m2"><span data-ar="الكتلة m₂ (الممتص)" data-en="Mass m₂ (absorber)">الكتلة m₂ (الممتص)</span> <span class="unit">kg</span></label><input id="m2" type="number" step="any" value="2" inputmode="decimal"></div><div class="field"><label for="k1"><span data-ar="صلابة الأرض k₁" data-en="Ground stiffness k₁">صلابة الأرض k₁</span> <span class="unit">N/m</span></label><input id="k1" type="number" step="any" value="4000" inputmode="decimal"></div><div class="field"><label for="k2"><span data-ar="صلابة الربط k₂" data-en="Coupling stiffness k₂">صلابة الربط k₂</span> <span class="unit">N/m</span></label><input id="k2" type="number" step="any" value="800" inputmode="decimal"></div></div><div class="warn" role="alert" aria-live="polite" id="twoWarn"></div><div class="results"><div class="res"><div class="k" data-ar="f₁ التردد الطبيعي الأول" data-en="f₁ first natural frequency">f₁ التردد الطبيعي الأول</div><div class="v" id="rF1">—</div><div class="u">Hz</div></div><div class="res"><div class="k" data-ar="f₂ التردد الطبيعي الثاني" data-en="f₂ second natural frequency">f₂ التردد الطبيعي الثاني</div><div class="v" id="rF2">—</div><div class="u">Hz</div></div><div class="res"><div class="k" data-ar="شكل النمط 1: φ₂/φ₁" data-en="Mode 1 shape φ₂/φ₁">شكل النمط 1: φ₂/φ₁</div><div class="v" id="rMode1">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="شكل النمط 2: φ₂/φ₁" data-en="Mode 2 shape φ₂/φ₁">شكل النمط 2: φ₂/φ₁</div><div class="v" id="rMode2">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="μ نسبة كتلة الممتص m₂/m₁" data-en="μ absorber mass ratio m₂/m₁">μ نسبة كتلة الممتص m₂/m₁</div><div class="v" id="rMu">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="ضبط Den Hartog الأمثل f_abs/fn (مبسط موسوم)" data-en="Den Hartog optimal tuning f_abs/fn (labelled simplified)">ضبط Den Hartog الأمثل f_abs/fn (مبسط موسوم)</div><div class="v" id="rAbsF">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="ζ الممتص الأمثل تقريبياً (مبسط موسوم)" data-en="Optimal absorber ζ approx. (labelled simplified)">ζ الممتص الأمثل تقريبياً (مبسط موسوم)</div><div class="v" id="rAbsZ">—</div><div class="u">—</div></div></div><canvas class="chart" id="modePlot" role="img" aria-label="Two degree of freedom mode shapes plot"></canvas>
+<p class="note" data-ar="القيم الذاتية محلولة تحليلياً من المعادلة التربيعية في ω²، وأشكال الأنماط مرسومة مطبّعة (أكبر مركبة = 1). صيغ Den Hartog للممتص الديناميكي تقريبية مبسطة موسومة: تفترض نظاماً رئيسياً غير مخمّد وإثارة توافقية، ولا تغني عن تحليل استجابة قسرية كامل." data-en="Eigenvalues are solved analytically from the quadratic in ω²; mode shapes are plotted normalised (largest component = 1). Den Hartog absorber formulas are labelled simplified approximations assuming an undamped main system under harmonic excitation — not a substitute for full forced-response analysis.">القيم الذاتية محلولة تحليلياً من المعادلة التربيعية في ω²، وأشكال الأنماط مرسومة مطبّعة (أكبر مركبة = 1). صيغ Den Hartog للممتص الديناميكي تقريبية مبسطة موسومة: تفترض نظاماً رئيسياً غير مخمّد وإثارة توافقية، ولا تغني عن تحليل استجابة قسرية كامل.</p></section>
+<section class="card" id="beam"><h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 8v8M21 8v8M6 16c4-5 8-5 12 0"/></svg></span><span data-ar="4) اهتزاز العوارض وأشكال الأنماط" data-en="4) Beam vibration & mode shapes">4) اهتزاز العوارض وأشكال الأنماط</span></h2><p class="desc" data-ar="ترددات طبيعية لثلاثة أنماط بأربعة شروط حدود وأشكال أنماط مرسومة وصلابة ساكنة وسرعة موجة." data-en="Three-mode natural frequencies for four boundary conditions, plotted mode shapes, static stiffness and wave speed.">ترددات طبيعية لثلاثة أنماط بأربعة شروط حدود وأشكال أنماط مرسومة وصلابة ساكنة وسرعة موجة.</p><div class="eq">fₙ=(βL)²/(2πL²)·√(EI/(ρA)) · c=√(E/ρ)</div><div class="ctl"><div class="field"><label for="bc"><span data-ar="شروط الحدود" data-en="Boundary conditions">شروط الحدود</span></label><select id="bc">
+<option value="cant" data-ar="كابولي (مثبت–حر)" data-en="Cantilever (fixed–free)">كابولي (مثبت–حر)</option>
+<option value="ss" data-ar="مسند بسيط–مسند بسيط" data-en="Simply supported–simply supported">مسند بسيط–مسند بسيط</option>
+<option value="ff" data-ar="مثبت–مثبت" data-en="Fixed–fixed">مثبت–مثبت</option>
+<option value="fp" data-ar="مثبت–مسند بسيط" data-en="Fixed–pinned">مثبت–مسند بسيط</option></select></div><div class="field"><label for="E"><span data-ar="معامل يونغ E" data-en="Young modulus E">معامل يونغ E</span> <span class="unit">GPa</span></label><input id="E" type="number" step="any" value="200" inputmode="decimal"></div><div class="field"><label for="I"><span data-ar="عزم القصور I" data-en="Second moment I">عزم القصور I</span> <span class="unit">10⁻⁶ m⁴</span></label><input id="I" type="number" step="any" value="8.33" inputmode="decimal"></div><div class="field"><label for="L"><span data-ar="طول العارضة L" data-en="Beam length L">طول العارضة L</span> <span class="unit">m</span></label><input id="L" type="number" step="any" value="2" inputmode="decimal"></div><div class="field"><label for="Asec"><span data-ar="مساحة المقطع A" data-en="Cross-section area A">مساحة المقطع A</span> <span class="unit">cm²</span></label><input id="Asec" type="number" step="any" value="10" inputmode="decimal"></div><div class="field"><label for="rho"><span data-ar="الكثافة ρ" data-en="Density ρ">الكثافة ρ</span> <span class="unit">kg/m³</span></label><input id="rho" type="number" step="any" value="7850" inputmode="decimal"></div></div><div class="warn" role="alert" aria-live="polite" id="beamWarn"></div><div class="results"><div class="res"><div class="k" data-ar="f₁ النمط الأول" data-en="f₁ mode 1">f₁ النمط الأول</div><div class="v" id="rBf1">—</div><div class="u">Hz</div></div><div class="res"><div class="k" data-ar="f₂ النمط الثاني" data-en="f₂ mode 2">f₂ النمط الثاني</div><div class="v" id="rBf2">—</div><div class="u">Hz</div></div><div class="res"><div class="k" data-ar="f₃ النمط الثالث" data-en="f₃ mode 3">f₃ النمط الثالث</div><div class="v" id="rBf3">—</div><div class="u">Hz</div></div><div class="res"><div class="k" data-ar="βL للأنماط الثلاثة" data-en="βL for three modes">βL للأنماط الثلاثة</div><div class="v" id="rBeta">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="صلابة ساكنة مكافئة (حمل مركزي/طرفي)" data-en="Equivalent static stiffness (central/tip load)">صلابة ساكنة مكافئة (حمل مركزي/طرفي)</div><div class="v" id="rKbeam">—</div><div class="u">N/m</div></div><div class="res"><div class="k" data-ar="سرعة الموجة الطولية √(E/ρ)" data-en="Longitudinal wave speed √(E/ρ)">سرعة الموجة الطولية √(E/ρ)</div><div class="v" id="rWave">—</div><div class="u">m/s</div></div><div class="res"><div class="k" data-ar="الكتلة لكل طول ρA" data-en="Mass per length ρA">الكتلة لكل طول ρA</div><div class="v" id="rRhoA">—</div><div class="u">kg/m</div></div></div><canvas class="chart" id="beamPlot" role="img" aria-label="Beam mode shapes plot"></canvas>
+<p class="note" data-ar="نظرية أويلر–برنولي: عارضة نحيلة منتظمة المقطع، بلا قصّ ولا قصور دوراني ولا تخميد. معاملات βL الدقيقة: كابولي 1.875104/4.694091/7.854757، مسند بسيط π/2π/3π، مثبت–مثبت 4.730041/7.853205/10.995608، مثبت–مسند 3.926602/7.068583/10.210176." data-en="Euler–Bernoulli theory: slender uniform beam, no shear, rotary inertia or damping. Exact βL: cantilever 1.875104/4.694091/7.854757, simply supported π/2π/3π, fixed–fixed 4.730041/7.853205/10.995608, fixed–pinned 3.926602/7.068583/10.210176.">نظرية أويلر–برنولي: عارضة نحيلة منتظمة المقطع، بلا قصّ ولا قصور دوراني ولا تخميد. معاملات βL الدقيقة: كابولي 1.875104/4.694091/7.854757، مسند بسيط π/2π/3π، مثبت–مثبت 4.730041/7.853205/10.995608، مثبت–مسند 3.926602/7.068583/10.210176.</p></section>
+<section class="card" id="jeffcott"><h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 12l6-4"/></svg></span><span data-ar="5) دوّار Jeffcott — سرعة حرجة واستجابة عدم اتزان" data-en="5) Jeffcott rotor — critical speed & unbalance response">5) دوّار Jeffcott — سرعة حرجة واستجابة عدم اتزان</span></h2><p class="desc" data-ar="سرعة حرجة وسعة وطور مقابل السرعة وهامش فصل وتحذيرات تشغيل." data-en="Critical speed, amplitude and phase versus speed, separation margin and operating warnings.">سرعة حرجة وسعة وطور مقابل السرعة وهامش فصل وتحذيرات تشغيل.</p><div class="eq">Nc=(60/2π)√(k/m) · X/e=r²/√((1−r²)²+(2ζr)²) · F=m·e·Ω²</div><div class="ctl"><div class="field"><label for="jm"><span data-ar="كتلة القرص m" data-en="Disc mass m">كتلة القرص m</span> <span class="unit">kg</span></label><input id="jm" type="number" step="any" value="25" inputmode="decimal"></div><div class="field"><label for="jk"><span data-ar="صلابة العمود k" data-en="Shaft stiffness k">صلابة العمود k</span> <span class="unit">N/m</span></label><input id="jk" type="number" step="any" value="2500000" inputmode="decimal"></div><div class="field"><label for="jz"><span data-ar="نسبة التخميد ζ" data-en="Damping ratio ζ">نسبة التخميد ζ</span> <span class="unit">—</span></label><input id="jz" type="number" step="any" value="0.02" inputmode="decimal"></div><div class="field"><label for="je"><span data-ar="اللامركزية e" data-en="Eccentricity e">اللامركزية e</span> <span class="unit">mm</span></label><input id="je" type="number" step="any" value="0.05" inputmode="decimal"></div><div class="field"><label for="jN"><span data-ar="سرعة التشغيل N" data-en="Operating speed N">سرعة التشغيل N</span> <span class="unit">rpm</span></label><input id="jN" type="number" step="any" value="2800" inputmode="decimal"></div></div><div class="warn" role="alert" aria-live="polite" id="jefWarn"></div><div class="results"><div class="res"><div class="k" data-ar="Nc السرعة الحرجة" data-en="Nc critical speed">Nc السرعة الحرجة</div><div class="v" id="rNc">—</div><div class="u">rpm</div></div><div class="res"><div class="k" data-ar="r=N/Nc" data-en="r = N/Nc">r=N/Nc</div><div class="v" id="rJr">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="X سعة اهتزاز القرص" data-en="X disc vibration amplitude">X سعة اهتزاز القرص</div><div class="v" id="rJx">—</div><div class="u">mm</div></div><div class="res"><div class="k" data-ar="φ تأخر الطور عن اللامركزية" data-en="φ phase lag behind eccentricity">φ تأخر الطور عن اللامركزية</div><div class="v" id="rJphi">—</div><div class="u">°</div></div><div class="res"><div class="k" data-ar="قوة عدم الاتزان m·e·Ω²" data-en="Unbalance force m·e·Ω²">قوة عدم الاتزان m·e·Ω²</div><div class="v" id="rJf">—</div><div class="u">N</div></div><div class="res"><div class="k" data-ar="هامش الفصل |N−Nc|/Nc" data-en="Separation margin |N−Nc|/Nc">هامش الفصل |N−Nc|/Nc</div><div class="v" id="rJmargin">—</div><div class="u">%</div></div><div class="res"><div class="k" data-ar="حالة التشغيل" data-en="Operating state">حالة التشغيل</div><div class="v" id="rJstate">—</div><div class="u"></div></div></div><canvas class="chart" id="jefPlot" role="img" aria-label="Jeffcott unbalance response versus speed plot"></canvas>
+<p class="note" data-ar="نموذج Jeffcott مبسط موسوم صراحة: قرص صلب على عمود عديم الكتلة بدعامات متماثلة الخواص وتخميد لزج خارجي. ليس تحليل محامل ولا تحليلاً جيروسكوبياً ولا تنبؤاً بعدم استقرار دوّار حقيقي. هامش فصل ±20% قاعدة إرشادية شائعة موسومة، لا معيار سلامة معتمد." data-en="Labelled simplified Jeffcott model: rigid disc on a massless shaft, isotropic supports, external viscous damping. Not a bearing analysis, gyroscopic analysis, or real rotor instability prediction. The ±20% separation band is a labelled common rule of thumb, not a certified safety criterion.">نموذج Jeffcott مبسط موسوم صراحة: قرص صلب على عمود عديم الكتلة بدعامات متماثلة الخواص وتخميد لزج خارجي. ليس تحليل محامل ولا تحليلاً جيروسكوبياً ولا تنبؤاً بعدم استقرار دوّار حقيقي. هامش فصل ±20% قاعدة إرشادية شائعة موسومة، لا معيار سلامة معتمد.</p></section>
+<section class="card" id="balance"><h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 12l5 3"/></svg></span><span data-ar="6) موازنة أحادية وثنائية المستوى" data-en="6) Single & two-plane balancing">6) موازنة أحادية وثنائية المستوى</span></h2><p class="desc" data-ar="حساب كتلة وزاوية التصحيح من قياسات سعة وطور تدخلها أنت بطريقة معامل التأثير." data-en="Correction mass and angle from amplitude/phase measurements you enter, by the influence-coefficient method.">حساب كتلة وزاوية التصحيح من قياسات سعة وطور تدخلها أنت بطريقة معامل التأثير.</p><div class="eq">α=(V₁−V₀)/T · W=−V₀/α · two-plane: [α]·W=−V₀ (complex 2×2)</div><h3 data-ar="موازنة أحادية المستوى (معامل تأثير، مبسطة موسومة)" data-en="Single-plane balancing (influence coefficient, labelled simplified)">موازنة أحادية المستوى</h3><div class="ctl"><div class="field"><label for="bV0"><span data-ar="سعة الاهتزاز الأصلية |V₀|" data-en="Original vibration |V₀|">سعة الاهتزاز الأصلية |V₀|</span> <span class="unit">mm/s</span></label><input id="bV0" type="number" step="any" value="4.2" inputmode="decimal"></div><div class="field"><label for="bP0"><span data-ar="طور V₀" data-en="Phase of V₀">طور V₀</span> <span class="unit">°</span></label><input id="bP0" type="number" step="any" value="35" inputmode="decimal"></div><div class="field"><label for="bT"><span data-ar="كتلة التجربة" data-en="Trial mass">كتلة التجربة</span> <span class="unit">g</span></label><input id="bT" type="number" step="any" value="10" inputmode="decimal"></div><div class="field"><label for="bTa"><span data-ar="زاوية كتلة التجربة" data-en="Trial mass angle">زاوية كتلة التجربة</span> <span class="unit">°</span></label><input id="bTa" type="number" step="any" value="0" inputmode="decimal"></div><div class="field"><label for="bV1"><span data-ar="سعة بعد التجربة |V₁|" data-en="After trial |V₁|">سعة بعد التجربة |V₁|</span> <span class="unit">mm/s</span></label><input id="bV1" type="number" step="any" value="2.8" inputmode="decimal"></div><div class="field"><label for="bP1"><span data-ar="طور V₁" data-en="Phase of V₁">طور V₁</span> <span class="unit">°</span></label><input id="bP1" type="number" step="any" value="120" inputmode="decimal"></div></div><div class="results"><div class="res"><div class="k" data-ar="كتلة التصحيح" data-en="Correction mass">كتلة التصحيح</div><div class="v" id="rBalM">—</div><div class="u">g</div></div><div class="res"><div class="k" data-ar="زاوية التصحيح" data-en="Correction angle">زاوية التصحيح</div><div class="v" id="rBalA">—</div><div class="u">°</div></div><div class="res"><div class="k" data-ar="|α| معامل التأثير" data-en="|α| influence coefficient">|α| معامل التأثير</div><div class="v" id="rAlpha">—</div><div class="u">(mm/s)/g</div></div><div class="res"><div class="k" data-ar="بقايا متوقعة بعد التصحيح (خطي)" data-en="Predicted residual after correction (linear)">بقايا متوقعة بعد التصحيح (خطي)</div><div class="v" id="rBalRes">—</div><div class="u">mm/s</div></div></div><h3 data-ar="موازنة ثنائية المستوى (مبسطة موسومة)" data-en="Two-plane balancing (labelled simplified)">موازنة ثنائية المستوى</h3><p class="note" data-ar="أدخل الاهتزاز الأصلي عند محملين A وB، ثم أثر كتلة تجربة معلومة في المستوى 1 على المحملين، ثم أثر كتلة تجربة في المستوى 2. يُحلّ نظام مركّب 2×2 لمعاملات التأثير. طريقة مبسطة موسومة تفترض خطية كاملة وسرعة ثابتة وطوراً مرجعياً واحداً." data-en="Enter original vibration at bearings A and B, then the effect of a known trial mass in plane 1 on both bearings, then a trial in plane 2. A complex 2×2 influence system is solved. Labelled simplified method assuming full linearity, constant speed and one phase reference.">أدخل الاهتزاز الأصلي عند محملين A وB، ثم أثر كتلة تجربة معلومة في المستوى 1 على المحملين، ثم أثر كتلة تجربة في المستوى 2. يُحلّ نظام مركّب 2×2 لمعاملات التأثير. طريقة مبسطة موسومة تفترض خطية كاملة وسرعة ثابتة وطوراً مرجعياً واحداً.</p><div class="ctl"><div class="field"><label for="tVA"><span data-ar="|V_A| أصلي" data-en="|V_A| original">|V_A| أصلي</span> <span class="unit">mm/s</span></label><input id="tVA" type="number" step="any" value="5.0" inputmode="decimal"></div><div class="field"><label for="tPA"><span data-ar="طور V_A" data-en="Phase V_A">طور V_A</span> <span class="unit">°</span></label><input id="tPA" type="number" step="any" value="40" inputmode="decimal"></div><div class="field"><label for="tVB"><span data-ar="|V_B| أصلي" data-en="|V_B| original">|V_B| أصلي</span> <span class="unit">mm/s</span></label><input id="tVB" type="number" step="any" value="3.6" inputmode="decimal"></div><div class="field"><label for="tPB"><span data-ar="طور V_B" data-en="Phase V_B">طور V_B</span> <span class="unit">°</span></label><input id="tPB" type="number" step="any" value="-70" inputmode="decimal"></div><div class="field"><label for="tT1"><span data-ar="كتلة تجربة مستوى 1" data-en="Trial mass plane 1">كتلة تجربة مستوى 1</span> <span class="unit">g</span></label><input id="tT1" type="number" step="any" value="10" inputmode="decimal"></div><div class="field"><label for="tT1a"><span data-ar="زاويتها" data-en="Its angle">زاويتها</span> <span class="unit">°</span></label><input id="tT1a" type="number" step="any" value="0" inputmode="decimal"></div><div class="field"><label for="tA1"><span data-ar="|ΔV_A| من تجربة 1" data-en="|ΔV_A| from trial 1">|ΔV_A| من تجربة 1</span> <span class="unit">mm/s</span></label><input id="tA1" type="number" step="any" value="1.8" inputmode="decimal"></div><div class="field"><label for="tPA1"><span data-ar="طور ΔV_A (تجربة 1)" data-en="Phase ΔV_A (trial 1)">طور ΔV_A (تجربة 1)</span> <span class="unit">°</span></label><input id="tPA1" type="number" step="any" value="150" inputmode="decimal"></div><div class="field"><label for="tB1"><span data-ar="|ΔV_B| من تجربة 1" data-en="|ΔV_B| from trial 1">|ΔV_B| من تجربة 1</span> <span class="unit">mm/s</span></label><input id="tB1" type="number" step="any" value="0.9" inputmode="decimal"></div><div class="field"><label for="tPB1"><span data-ar="طور ΔV_B (تجربة 1)" data-en="Phase ΔV_B (trial 1)">طور ΔV_B (تجربة 1)</span> <span class="unit">°</span></label><input id="tPB1" type="number" step="any" value="-20" inputmode="decimal"></div><div class="field"><label for="tT2"><span data-ar="كتلة تجربة مستوى 2" data-en="Trial mass plane 2">كتلة تجربة مستوى 2</span> <span class="unit">g</span></label><input id="tT2" type="number" step="any" value="10" inputmode="decimal"></div><div class="field"><label for="tT2a"><span data-ar="زاويتها" data-en="Its angle">زاويتها</span> <span class="unit">°</span></label><input id="tT2a" type="number" step="any" value="90" inputmode="decimal"></div><div class="field"><label for="tA2"><span data-ar="|ΔV_A| من تجربة 2" data-en="|ΔV_A| from trial 2">|ΔV_A| من تجربة 2</span> <span class="unit">mm/s</span></label><input id="tA2" type="number" step="any" value="0.7" inputmode="decimal"></div><div class="field"><label for="tPA2"><span data-ar="طور ΔV_A (تجربة 2)" data-en="Phase ΔV_A (trial 2)">طور ΔV_A (تجربة 2)</span> <span class="unit">°</span></label><input id="tPA2" type="number" step="any" value="60" inputmode="decimal"></div><div class="field"><label for="tB2"><span data-ar="|ΔV_B| من تجربة 2" data-en="|ΔV_B| from trial 2">|ΔV_B| من تجربة 2</span> <span class="unit">mm/s</span></label><input id="tB2" type="number" step="any" value="1.6" inputmode="decimal"></div><div class="field"><label for="tPB2"><span data-ar="طور ΔV_B (تجربة 2)" data-en="Phase ΔV_B (trial 2)">طور ΔV_B (تجربة 2)</span> <span class="unit">°</span></label><input id="tPB2" type="number" step="any" value="-140" inputmode="decimal"></div></div><div class="warn" role="alert" aria-live="polite" id="balWarn"></div><div class="results"><div class="res"><div class="k" data-ar="تصحيح المستوى 1" data-en="Plane 1 correction">تصحيح المستوى 1</div><div class="v" id="rW1">—</div><div class="u">g @ °</div></div><div class="res"><div class="k" data-ar="تصحيح المستوى 2" data-en="Plane 2 correction">تصحيح المستوى 2</div><div class="v" id="rW2">—</div><div class="u">g @ °</div></div><div class="res"><div class="k" data-ar="محدد مصفوفة التأثير |det|" data-en="Influence matrix |det|">محدد مصفوفة التأثير |det|</div><div class="v" id="rBalCond">—</div><div class="u">((mm/s)/g)²</div></div></div><p class="note" data-ar="الزوايا باصطلاح رياضي واحد متسق (عكس عقارب الساعة من علامة مرجعية ثابتة). تحقق دائماً من اصطلاح جهاز القياس قبل تركيب كتل تصحيح على آلة حقيقية — هذا تعليمي." data-en="Angles use one consistent mathematical convention (counter-clockwise from a fixed reference mark). Always verify your instrument convention before fitting correction masses on a real machine — this is educational.">الزوايا باصطلاح رياضي واحد متسق (عكس عقارب الساعة من علامة مرجعية ثابتة). تحقق دائماً من اصطلاح جهاز القياس قبل تركيب كتل تصحيح على آلة حقيقية — هذا تعليمي.</p></section>
+<section class="card" id="csv"><h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M9 9v11M15 9v11"/></svg></span><span data-ar="7) تحليل قياس CSV حقيقي" data-en="7) Real CSV measurement analysis">7) تحليل قياس CSV حقيقي</span></h2><p class="desc" data-ar="قمم وتردد طبيعي ونسبة تخميد وملاءمة اضمحلال من قياسك أنت، بتحقق صارم." data-en="Peaks, natural frequency, damping ratio and decay fit from your own measurement, strictly validated.">قمم وتردد طبيعي ونسبة تخميد وملاءمة اضمحلال من قياسك أنت، بتحقق صارم.</p><p class="note" data-ar="الصق أو ارفع CSV بعمودين: زمن (s) وقيمة (إزاحة mm أو تسارع m/s²). تحقق صارم: زمن متزايد تماماً، قيم منتهية بلا فيض، اقتباس سليم، حد أقصى 20000 صف. بياناتك تبقى على جهازك ولا تُرسل لأي خادم." data-en="Paste or upload a two-column CSV: time (s) and value (displacement mm or acceleration m/s²). Strict validation: strictly increasing time, finite values with no overflow, well-formed quoting, max 20000 rows. Your data stays on your device and is never sent to any server.">الصق أو ارفع CSV بعمودين: زمن (s) وقيمة (إزاحة mm أو تسارع m/s²). تحقق صارم: زمن متزايد تماماً، قيم منتهية بلا فيض، اقتباس سليم، حد أقصى 20000 صف. بياناتك تبقى على جهازك ولا تُرسل لأي خادم.</p>
+<div class="ctl"><div class="field"><label for="csvKind"><span data-ar="نوع القيمة" data-en="Value kind">نوع القيمة</span></label><select id="csvKind"><option value="disp" data-ar="إزاحة (mm)" data-en="Displacement (mm)">إزاحة (mm)</option><option value="acc" data-ar="تسارع (m/s²)" data-en="Acceleration (m/s²)">تسارع (m/s²)</option></select></div>
+<div class="field"><label for="csvFile"><span data-ar="رفع ملف CSV" data-en="Upload CSV file">رفع ملف CSV</span></label><input id="csvFile" type="file" accept=".csv,text/csv,text/plain"></div></div>
+<div class="field"><label for="csvText"><span data-ar="أو الصق البيانات هنا" data-en="Or paste data here">أو الصق البيانات هنا</span></label><textarea id="csvText" spellcheck="false" placeholder="time,value&#10;0,20&#10;0.01,19.4"></textarea></div>
+<div class="btnRow"><button type="button" id="csvAnalyze" data-ar="حلّل البيانات" data-en="Analyse data">حلّل البيانات</button>
+<button type="button" id="csvSample" data-ar="عيّنة اصطناعية موسومة" data-en="Labelled synthetic sample">عيّنة اصطناعية موسومة</button>
+<button type="button" id="csvClear" data-ar="مسح" data-en="Clear">مسح</button></div>
+<div class="warn" role="alert" aria-live="polite" id="csvWarn"></div><div id="csvTag" class="note" hidden></div><div class="results"><div class="res"><div class="k" data-ar="عدد العيّنات" data-en="Samples">عدد العيّنات</div><div class="v" id="rCsvN">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="معدل العيّنات الوسيط" data-en="Median sample rate">معدل العيّنات الوسيط</div><div class="v" id="rCsvFs">—</div><div class="u">Hz</div></div><div class="res"><div class="k" data-ar="عدد القمم الموجبة" data-en="Positive peaks">عدد القمم الموجبة</div><div class="v" id="rCsvPeaks">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="fd من القمم ← fn مصححة" data-en="fd from peaks → corrected fn">fd من القمم ← fn مصححة</div><div class="v" id="rCsvFn">—</div><div class="u">Hz</div></div><div class="res"><div class="k" data-ar="fd من عبورات الصفر" data-en="fd from zero crossings">fd من عبورات الصفر</div><div class="v" id="rCsvFnZ">—</div><div class="u">Hz</div></div><div class="res"><div class="k" data-ar="ζ من التناقص اللوغاريتمي" data-en="ζ from log decrement">ζ من التناقص اللوغاريتمي</div><div class="v" id="rCsvZeta">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="RMSE ملاءمة الاضمحلال الأسي" data-en="Exponential-decay fit RMSE">RMSE ملاءمة الاضمحلال الأسي</div><div class="v" id="rCsvRmse">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="RMS القيمة" data-en="Value RMS">RMS القيمة</div><div class="v" id="rCsvRms">—</div><div class="u"></div></div></div><canvas class="chart" id="csvPlot" role="img" aria-label="CSV measurement plot"></canvas>
+<p class="note" data-ar="تقدير ζ من انحدار لوغاريتم سعات القمم الموجبة على رقم الدورة (δ = ميل×−1، ثم ζ=δ/√(4π²+δ²)). ملاءمة الاضمحلال: نموذج A·e^(−ζωn·t)·cos(ωd·t+φ) بمعلمات مستخرجة من القمم، وRMSE محسوب على كل العيّنات. إذا كان القياس تسارعاً فالتردد وζ يبقيان صالحين لأن التسارع يتناسب مع الإزاحة في النمط الواحد، لكن سعة الإزاحة لا تُستنتج هنا." data-en="ζ is estimated by regressing log positive-peak amplitudes on cycle number (δ = −slope, ζ=δ/√(4π²+δ²)). Decay fit: A·e^(−ζωn·t)·cos(ωd·t+φ) with parameters from the peaks; RMSE over all samples. For acceleration input, frequency and ζ remain valid (acceleration ∝ displacement in a single mode) but displacement amplitude is not inferred here.">تقدير ζ من انحدار لوغاريتم سعات القمم الموجبة على رقم الدورة (δ = ميل×−1، ثم ζ=δ/√(4π²+δ²)). ملاءمة الاضمحلال: نموذج A·e^(−ζωn·t)·cos(ωd·t+φ) بمعلمات مستخرجة من القمم، وRMSE محسوب على كل العيّنات. إذا كان القياس تسارعاً فالتردد وζ يبقيان صالحين لأن التسارع يتناسب مع الإزاحة في النمط الواحد، لكن سعة الإزاحة لا تُستنتج هنا.</p></section>
+<section class="card" id="theory"><h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h14"/></svg></span><span data-ar="النظرية والمراجع وحدود النموذج" data-en="Theory, references & model limits">النظرية والمراجع وحدود النموذج</span></h2><p class="desc" data-ar="معادلات ومراجع علمية وحدود كل نموذج موثقة داخل المختبر." data-en="Equations, scientific references and documented limits for every model in the lab.">معادلات ومراجع علمية وحدود كل نموذج موثقة داخل المختبر.</p><div class="eq">m·x″+c·x′+k·x=F(t) · ωn=√(k/m) · ζ=c/(2√(km)) · δ=ln(xₙ/xₙ₊₁)</div>
+<div class="tblWrap"><table><thead><tr><th data-ar="الموضوع" data-en="Topic">الموضوع</th><th data-ar="المعادلة/المرجع" data-en="Equation / reference">المعادلة/المرجع</th><th data-ar="حدود النموذج" data-en="Model limits">حدود النموذج</th></tr></thead><tbody>
+<tr><td data-ar="SDOF حر/توافقي/قاعدة" data-en="SDOF free/harmonic/base">SDOF</td><td>Rao, Mechanical Vibrations, ch. 2–3</td><td data-ar="خطي، تخميد لزج، كتلة مركزة" data-en="Linear, viscous damping, lumped mass">خطي، تخميد لزج، كتلة مركزة</td></tr>
+<tr><td data-ar="2DOF وممتص" data-en="2DOF & absorber">2DOF</td><td>Inman, Engineering Vibration, ch. 4–5; Den Hartog (1934)</td><td data-ar="بلا تخميد في الأنماط؛ Den Hartog تقريبي موسوم" data-en="Undamped modes; Den Hartog labelled approximate">بلا تخميد في الأنماط؛ Den Hartog تقريبي موسوم</td></tr>
+<tr><td data-ar="عوارض" data-en="Beams">Beams</td><td>Thomson &amp; Dahleh, Theory of Vibration, ch. 8 (Euler–Bernoulli)</td><td data-ar="نحيلة منتظمة، بلا قص/قصور دوراني" data-en="Slender uniform, no shear/rotary inertia">نحيلة منتظمة، بلا قص/قصور دوراني</td></tr>
+<tr><td data-ar="دوّار Jeffcott وموازنة" data-en="Jeffcott rotor & balancing">Jeffcott</td><td>Childs, Turbomachinery Rotordynamics; Rao ch. 9</td><td data-ar="مبسط موسوم: بلا محامل/جيروسكوب/عدم استقرار" data-en="Labelled simplified: no bearings/gyroscopics/instability">مبسط موسوم: بلا محامل/جيروسكوب/عدم استقرار</td></tr>
+<tr><td data-ar="تناقص لوغاريتمي من قياس" data-en="Log decrement from measurement">CSV</td><td>Rao ch. 2; Inman ch. 2</td><td data-ar="نمط واحد مهيمن وقمم نظيفة مفترضة" data-en="Assumes one dominant mode and clean peaks">نمط واحد مهيمن وقمم نظيفة مفترضة</td></tr>
+</tbody></table></div>
+<p class="note" data-ar="تعليمي فقط — ليس تصميم آلة ولا تقييم سلامة دوّار ولا بديلاً عن قياس اهتزاز معتمد بمعايير مثل ISO 20816. كل نموذج مبسط موسوم في قسمه." data-en="Educational only — not machine design, rotor safety assessment, or a substitute for certified vibration measurement to standards such as ISO 20816. Every simplified model is labelled in its section.">تعليمي فقط — ليس تصميم آلة ولا تقييم سلامة دوّار ولا بديلاً عن قياس اهتزاز معتمد بمعايير مثل ISO 20816. كل نموذج مبسط موسوم في قسمه.</p></section>
+<footer><p class="big"><span data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</span> · Developer: MURTAZA</p>
+<p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified labs platform">المنصة الموحدة</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a> · <a href="https://github.com/Murtaza-omr/lab-mechanical-vibrations" data-ar="المستودع" data-en="Repository">المستودع</a></p>
+<p><span data-ar="تواصل:" data-en="Contact:">تواصل:</span> <a href="https://instagram.com/hd34">Instagram @hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p data-ar="تعليمي فقط — نماذج مبسطة موسومة، لا قياسات حقيقية مدّعاة." data-en="Educational only — labelled simplified models, no real measurements claimed.">تعليمي فقط.</p></footer>
+</main>
+<button type="button" id="sabBtn" aria-expanded="false" aria-controls="sabPanel" aria-label="صابونة AI"><span class="eyes" aria-hidden="true"><span class="eye"><span class="pupil"></span></span><span class="eye"><span class="pupil"></span></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI">
+<div id="sabHead"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button type="button" id="sabClose" aria-label="إغلاق / Close">×</button></div>
+<div id="sabQuick"></div>
+<div id="sabMsgs" aria-live="polite" tabindex="0" role="region" data-ar-label="رسائل صابونة AI" data-en-label="Sabouna AI messages" aria-label="رسائل صابونة AI"></div>
+<form id="sabForm"><input id="sabInput" type="text" autocomplete="off" maxlength="2000" aria-label="اسأل صابونة AI" placeholder="اسأل صابونة…"><button type="submit" id="sabSend" data-ar="إرسال" data-en="Send">إرسال</button></form>
+</div><script>
+"use strict";
+const $=id=>document.getElementById(id);
+let lang="ar";
+const S={}; // live state for dashboard/export/sabouna
+const fmt=(v,d=4)=>{if(v===null||v===undefined||Number.isNaN(v))return "—";if(v===Infinity)return "∞";if(v===-Infinity)return "-∞";if(v!==0&&(Math.abs(v)>=1e6||Math.abs(v)<1e-4))return v.toExponential(3);return Number(v.toPrecision(d)).toString();};
+const num=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:NaN;};
+const clampWarn=[];
+const logEntries=[];
+function renderLog(){const ul=$("eventLog");if(!ul)return;ul.innerHTML="";
+ for(const e of logEntries){const li=document.createElement("li");const time=document.createElement("time");
+  time.textContent=e.t.toLocaleTimeString(lang==="ar"?"ar-IQ":"en-GB",{hour12:false});
+  li.appendChild(time);li.appendChild(document.createTextNode(" — "+(lang==="ar"?e.ar:e.en)));ul.appendChild(li);}}
+function logEv(ar,en){logEntries.unshift({ar,en,t:new Date()});while(logEntries.length>30)logEntries.pop();renderLog();}
+function setKpi(id,val){const el=$(id);if(!el)return;const s=typeof val==="string"?val:fmt(val);if(el.textContent!==s){el.textContent=s;const card=el.closest(".kpi");if(card){card.classList.remove("changed");void card.offsetWidth;card.classList.add("changed");}}}
+function setRes(id,val){const el=$(id);if(el)el.textContent=typeof val==="string"?val:fmt(val);}
+function clearIds(ids){ids.forEach(id=>{setRes(id,"—");setKpi(id,"—");});}
+function clearPlot(id){const cv=$(id);if(cv)plot(cv,[{pts:[]}],{});}
+// ---------- canvas plot ----------
+function plot(cv,series,opts){
+ opts=opts||{};const dpr=Math.min(window.devicePixelRatio||1,1.5);
+ const W=cv.clientWidth||600,H=cv.clientHeight||230;
+ if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+ const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ let xmin=opts.xmin,xmax=opts.xmax,ymin=opts.ymin,ymax=opts.ymax;
+ {let ax0=Infinity,ax1=-Infinity,ay0=Infinity,ay1=-Infinity;
+  for(const s of series)for(const p of s.pts){if(!Number.isFinite(p[0])||!Number.isFinite(p[1]))continue;ax0=Math.min(ax0,p[0]);ax1=Math.max(ax1,p[0]);ay0=Math.min(ay0,p[1]);ay1=Math.max(ay1,p[1]);}
+  if(xmin===undefined)xmin=Number.isFinite(ax0)?ax0:0;
+  if(xmax===undefined)xmax=Number.isFinite(ax1)?ax1:1;
+  if(ymin===undefined)ymin=Number.isFinite(ay0)?ay0:-1;
+  if(ymax===undefined)ymax=Number.isFinite(ay1)?ay1:1;
+  if(opts.ymaxCap!==undefined)ymax=Math.min(ymax,opts.ymaxCap);
+  if(ymax===ymin){ymax+=1;ymin-=1;}
+  if(opts.ymin===undefined||opts.ymax===undefined){const pad=(ymax-ymin)*0.12;if(opts.ymax===undefined)ymax+=pad;if(opts.ymin===undefined)ymin-=pad;}
+  if(xmax===xmin)xmax=xmin+1;}
+ const L=52,R=12,T=14,B=30,pw=W-L-R,ph=H-T-B;
+ const X=v=>L+(v-xmin)/(xmax-xmin)*pw, Y=v=>T+(ymax-v)/(ymax-ymin)*ph;
+ ctx.strokeStyle="rgba(125,211,252,.25)";ctx.fillStyle="#a9bedd";ctx.font="11px system-ui";ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){const yv=ymin+(ymax-ymin)*i/4,y=Y(yv);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();ctx.textAlign="right";ctx.fillText(fmt(yv,3),L-5,y+4);
+  const xv=xmin+(xmax-xmin)*i/4,x=X(xv);ctx.textAlign="center";ctx.fillText(fmt(xv,3),x,H-16);}
+ if(ymin<0&&ymax>0){ctx.strokeStyle="rgba(238,246,255,.45)";ctx.beginPath();ctx.moveTo(L,Y(0));ctx.lineTo(W-R,Y(0));ctx.stroke();}
+ if(opts.hline!==undefined&&opts.hline>ymin&&opts.hline<ymax){ctx.strokeStyle="rgba(251,191,36,.7)";ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(L,Y(opts.hline));ctx.lineTo(W-R,Y(opts.hline));ctx.stroke();ctx.setLineDash([]);}
+ const colors=["#34d399","#7dd3fc","#c084fc","#fbbf24"];
+ ctx.save();ctx.beginPath();ctx.rect(L,T,pw,ph);ctx.clip();
+ series.forEach((s,si)=>{ctx.strokeStyle=s.color||colors[si%4];ctx.lineWidth=2.2;if(s.dash)ctx.setLineDash(s.dash);ctx.beginPath();let started=false;
+  for(const p of s.pts){if(!Number.isFinite(p[0])||!Number.isFinite(p[1])){started=false;continue;}const x=X(p[0]),y=Math.max(T-4,Math.min(H-B+4,Y(p[1])));if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);}
+  ctx.stroke();ctx.setLineDash([]);
+  if(s.label&&s.pts.length){ctx.fillStyle=s.color||colors[si%4];ctx.textAlign=lang==="ar"?"right":"left";ctx.font="bold 11px system-ui";ctx.fillText(s.label,lang==="ar"?W-R-4:L+4,T+12+si*15);}});
+ ctx.restore();
+ if(opts.note){ctx.fillStyle="#fde68a";ctx.font="bold 11px system-ui";ctx.textAlign="right";ctx.fillText(opts.note,W-R-4,T+(lang==="ar"?27:12));}
+ if(opts.marker&&Number.isFinite(opts.marker[0])){
+  const outX=opts.marker[0]<xmin||opts.marker[0]>xmax;
+  const outY=!Number.isFinite(opts.marker[1])||opts.marker[1]>ymax;
+  const x=X(Math.min(xmax,Math.max(xmin,opts.marker[0]))),y=Y(Math.min(ymax,Math.max(ymin,Number.isFinite(opts.marker[1])?opts.marker[1]:ymax)));
+  ctx.fillStyle="#fbbf24";ctx.strokeStyle="#0a1226";ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#fde68a";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.fillText((opts.markerLabel||"")+(outX?(opts.marker[0]>xmax?" →":" ←"):"")+(outY?" ↑":""),Math.min(W-40,Math.max(40,x)),Math.max(12,y-12));}
+ if(opts.xlabel){ctx.fillStyle="#a9bedd";ctx.textAlign="center";ctx.font="11px system-ui";ctx.fillText(opts.xlabel,L+pw/2,H-3);}
+ if(opts.ylabel){ctx.save();ctx.translate(12,T+ph/2);ctx.rotate(-Math.PI/2);ctx.textAlign="center";ctx.fillStyle="#a9bedd";ctx.fillText(opts.ylabel,0,0);ctx.restore();}
+}
+// ---------- physics ----------
+function sdofCalc(){
+ const m=num("m"),k=num("k"),c=num("c"),x0=num("x0")/1000,v0=num("v0")/1000;
+ const ok=m>0&&k>0&&c>=0&&Number.isFinite(x0)&&Number.isFinite(v0);
+ S.sdofOk=ok;
+ if(!ok){$("sdofWarn").textContent=lang==="ar"?"مدخلات غير صالحة: يلزم m>0 وk>0 وc≥0 وقيم منتهية.":"Invalid inputs: need m>0, k>0, c≥0 and finite values.";
+  clearIds(["rWn","rFn","rZeta","rRegime","rWd","rDelta","rTs","rStatic","rPeak","kFn","kZeta","kWd","kDelta","kTs"]);clearPlot("sdofPlot");
+  Object.assign(S,{wn:null,fn:null,zeta:null,wd:null,delta:null,ts:null,peakMm:null});return null;}
+ $("sdofWarn").textContent="";
+ const wn=Math.sqrt(k/m),fn=wn/(2*Math.PI),zeta=c/2/Math.sqrt(k)/Math.sqrt(m);
+ const wd=zeta<1?wn*Math.sqrt(1-zeta*zeta):0;
+ const delta=zeta<1&&zeta>0?2*Math.PI*zeta/Math.sqrt(1-zeta*zeta):(zeta===0?0:null);
+ const sqZ=zeta>1?(zeta>1e150?zeta:Math.sqrt(zeta*zeta-1)):0;
+ const ts=zeta===0?Infinity:zeta<1?Math.log(50/Math.sqrt(1-zeta*zeta))/(zeta*wn):Math.max(5.83/wn,4*(zeta+sqZ)/wn);
+ const regime=zeta<1?(lang==="ar"?"ناقص التخميد":"Underdamped"):zeta===1?(lang==="ar"?"حرج التخميد":"Critically damped"):(lang==="ar"?"زائد التخميد":"Overdamped");
+ const xAt=t=>{
+  if(zeta<1){const A=x0,B=(v0+zeta*wn*x0)/wd;return Math.exp(-zeta*wn*t)*(A*Math.cos(wd*t)+B*Math.sin(wd*t));}
+  if(zeta===1){return Math.exp(-wn*t)*(x0+(v0+wn*x0)*t);}
+  const sq=zeta>1e150?zeta:Math.sqrt(zeta*zeta-1),r1=-wn/(zeta+sq),r2=-wn*(zeta+sq);
+  const C1=(v0-r2*x0)/(r1-r2),C2=x0-C1;return C1*Math.exp(r1*t)+C2*Math.exp(r2*t);};
+ const T=zeta>0?Math.min(30,Math.max(6/fn,5/(zeta*wn))):8/fn;
+ const pts=[];let peak=0;const N=Math.min(2400,Math.max(420,Math.ceil(T*fn*30)));
+ for(let i=0;i<=N;i++){const t=T*i/N,x=xAt(t)*1000;pts.push([t,x]);}
+ const NP=Math.min(30000,Math.max(2000,Math.ceil(T*fn*200)));
+ for(let i=0;i<=NP;i++){peak=Math.max(peak,Math.abs(xAt(T*i/NP)*1000));}
+ const env=[];if(zeta<1&&zeta>0){const A=Math.hypot(x0,(v0+zeta*wn*x0)/wd)*1000;for(let i=0;i<=80;i++){const t=T*i/80;env.push([t,A*Math.exp(-zeta*wn*t)]);}}
+ plot($("sdofPlot"),[{pts,label:lang==="ar"?"x(t) mm":"x(t) mm"},{pts:env,color:"#c084fc",dash:[5,4],label:lang==="ar"?"غلاف الاضمحلال":"decay envelope"}],{xlabel:lang==="ar"?"الزمن (s)":"time (s)",ylabel:"mm"});
+ setRes("rWn",wn);setRes("rFn",fn);setRes("rZeta",zeta);setRes("rRegime",regime);
+ setRes("rWd",zeta<1?wd:"—");setRes("rDelta",delta===null?"—":delta);
+ setRes("rTs",Number.isFinite(ts)?ts:"∞");setRes("rStatic",m*9.80665/k*1000);setRes("rPeak",peak);
+ if(![wn,fn,zeta].every(Number.isFinite)){S.sdofOk=false;$("sdofWarn").textContent=lang==="ar"?"فيض عددي: النتائج غير منتهية لهذه المدخلات المتطرفة.":"Numerical overflow: non-finite results for these extreme inputs.";clearIds(["rWn","rFn","rZeta","rRegime","rWd","rDelta","rTs","rStatic","rPeak","kFn","kZeta","kWd","kDelta","kTs"]);clearPlot("sdofPlot");Object.assign(S,{wn:null,fn:null,zeta:null,wd:null,delta:null,ts:null,peakMm:null});return null;}
+ Object.assign(S,{m,k,c,wn,fn,zeta,wd:zeta<1?wd:null,delta,ts,peakMm:peak});
+ setKpi("kFn",fn);setKpi("kZeta",zeta);setKpi("kWd",zeta<1?wd:"—");setKpi("kDelta",delta===null?"—":delta);setKpi("kTs",Number.isFinite(ts)?ts:"∞");
+ return S;
+}
+function harmCalc(){
+ if(!S.sdofOk){$("harmWarn").textContent=lang==="ar"?"أصلح مدخلات القسم الأول أولاً.":"Fix section 1 inputs first.";S.harmOk=false;
+  clearIds(["rR","rX","rPhi","rMag","rTRf","rXbase","rIso","rFiso","kR","kX","kTR"]);clearPlot("trPlot");Object.assign(S,{r:null,Xmm:null,phiDeg:null,TR:null});return;}
+ const F0=num("F0"),f=num("fExc"),Y=num("Ybase");
+ if(!(F0>=0&&f>=0&&Y>=0)){$("harmWarn").textContent=lang==="ar"?"يلزم F₀≥0 وتردد≥0 وY≥0.":"Need F₀≥0, frequency≥0, Y≥0.";S.harmOk=false;
+  clearIds(["rR","rX","rPhi","rMag","rTRf","rXbase","rIso","rFiso","kR","kX","kTR"]);clearPlot("trPlot");Object.assign(S,{r:null,Xmm:null,phiDeg:null,TR:null});return;}
+ $("harmWarn").textContent="";S.harmOk=true;
+ const {wn,zeta,k}=S,r=(2*Math.PI*f)/wn;
+ const den=Math.sqrt((1-r*r)**2+(2*zeta*r)**2);
+ const singular=den===0;
+ const X=singular?(F0===0?0:Infinity):(F0/k)/den*1000;
+ const phi=singular||(F0===0&&Y===0)?null:Math.atan2(2*zeta*r,1-r*r)*180/Math.PI;
+ const TR=singular?Infinity:Math.sqrt(1+(2*zeta*r)**2)/den;
+ const Xb=singular?(Y===0?0:Infinity):Y*TR;
+ S.singular=singular;
+ if(singular)$("harmWarn").textContent=lang==="ar"?"رنين غير مخمّد تام (ζ=0 وr=1): الاستجابة غير محدودة في النموذج الخطي، والطور غير معرّف.":"Exact undamped resonance (ζ=0, r=1): response is unbounded in the linear model and phase is undefined.";
+ const iso=r>Math.SQRT2?(lang==="ar"?"عزل فعّال TR<1":"Isolating TR<1"):(r>0.8&&r<1.25?(lang==="ar"?"قرب الرنين — خطر تكبير":"Near resonance — amplification risk"):(lang==="ar"?"لا عزل بعد (r≤√2)":"No isolation yet (r≤√2)"));
+ setRes("rR",r);setRes("rX",X);setRes("rPhi",phi===null?"—":phi);setRes("rMag",den>0?1/den:Infinity);
+ setRes("rTRf",TR);setRes("rXbase",Xb);setRes("rIso",iso);setRes("rFiso",Math.SQRT2*S.fn);
+ const pts=[],ptsM=[];let peakTR=0;for(let i=0;i<=600;i++){const rr=3*i/600;const d=Math.sqrt((1-rr*rr)**2+(2*zeta*rr)**2);const tv=d>0?Math.sqrt(1+(2*zeta*rr)**2)/d:NaN;if(Number.isFinite(tv))peakTR=Math.max(peakTR,tv);pts.push([rr,tv]);ptsM.push([rr,d>0?1/d:NaN]);}
+ const yMaxTR=Math.max(2,Math.min(peakTR*1.15,Math.max(3,(Number.isFinite(TR)?TR:3)*1.6)));
+ plot($("trPlot"),[{pts,label:"TR"},{pts:ptsM,color:"#7dd3fc",dash:[5,4],label:lang==="ar"?"تكبير":"magnification"}],
+  {xmin:0,xmax:3,ymin:0,ymax:yMaxTR,hline:1,marker:[r,TR],markerLabel:"r="+fmt(r,3),
+   note:singular?(lang==="ar"?"قمة الرنين غير محدودة ∞":"resonance peak unbounded ∞"):peakTR>yMaxTR?(lang==="ar"?"قمة الرنين مقصوصة: ":"resonance peak clipped: ")+fmt(peakTR,3):"",
+   xlabel:"r = ω/ωn",ylabel:"TR"});
+ Object.assign(S,{r,Xmm:X,phiDeg:phi,TR});
+ setKpi("kR",r);setKpi("kX",X);setKpi("kTR",TR);
+}
+function twoCalc(){
+ const m1=num("m1"),m2=num("m2"),k1=num("k1"),k2=num("k2");
+ if(!(m1>0&&m2>0&&k1>0&&k2>0)){$("twoWarn").textContent=lang==="ar"?"كل الكتل والصلابات يجب أن تكون موجبة.":"All masses and stiffnesses must be positive.";S.twoOk=false;
+  clearIds(["rF1","rF2","rMode1","rMode2","rMu","rAbsF","rAbsZ","kF1","kF2"]);clearPlot("modePlot");Object.assign(S,{f1_2dof:null,f2_2dof:null,mu:null});return;}
+ $("twoWarn").textContent="";S.twoOk=true;
+ // det(K-λM)= (k1+k2-λm1)(k2-λm2)-k2² = aλ²+bλ+c
+ const sc=Math.max(m1,m2,k1,k2),M1=m1/sc,M2=m2/sc,K1=k1/sc,K2=k2/sc;
+ const a=M1*M2,b=-(M1*K2+M2*(K1+K2)),cc=K1*K2;
+ const disc=Math.max(0,b*b-4*a*cc);
+ const l2=(-b+Math.sqrt(disc))/(2*a),l1=l2>0?cc/(a*l2):0;
+ const f1=Math.sqrt(l1)/(2*Math.PI),f2=Math.sqrt(l2)/(2*Math.PI);
+ const mode=l=>{const numA=K1+K2-l*M1,denB=K2-l*M2;
+  const errA=(Math.abs(K1+K2)+Math.abs(l*M1))/Math.max(1e-300,Math.abs(numA));
+  const errB=(Math.abs(K2)+Math.abs(l*M2))/Math.max(1e-300,Math.abs(denB));
+  return errA<=errB?numA/K2:K2/denB;};
+ if(![f1,f2,mode(l1),mode(l2)].every(Number.isFinite)){S.twoOk=false;$("twoWarn").textContent=lang==="ar"?"فيض عددي في نظام درجتي الحرية لهذه المدخلات المتطرفة.":"Numerical overflow in the 2DOF system for these extreme inputs.";
+  clearIds(["rF1","rF2","rMode1","rMode2","rMu","rAbsF","rAbsZ","kF1","kF2"]);clearPlot("modePlot");Object.assign(S,{f1_2dof:null,f2_2dof:null,mu:null});return;}
+ const mu=m2/m1;
+ setRes("rF1",f1);setRes("rF2",f2);setRes("rMode1",mode(l1));setRes("rMode2",mode(l2));setRes("rMu",mu);
+ setRes("rAbsF",1/(1+mu));setRes("rAbsZ",Math.sqrt(3*mu/(8*(1+mu))));
+ const shape=ratio=>{const s=Math.max(1,Math.abs(ratio));return [[0,0],[1,1/s],[2,ratio/s]];};
+ plot($("modePlot"),[{pts:shape(mode(l1)),label:(lang==="ar"?"نمط 1 ":"mode 1 ")+fmt(f1,3)+" Hz"},{pts:shape(mode(l2)),color:"#c084fc",label:(lang==="ar"?"نمط 2 ":"mode 2 ")+fmt(f2,3)+" Hz"}],
+  {xmin:-0.2,xmax:2.2,xlabel:lang==="ar"?"الأرض ← m₁ ← m₂":"ground ← m₁ ← m₂",ylabel:"φ (norm.)"});
+ Object.assign(S,{f1_2dof:f1,f2_2dof:f2,mu});
+ setKpi("kF1",f1);setKpi("kF2",f2);
+}
+const BETA={cant:[1.8751040687,4.6940911330,7.8547574382],ss:[Math.PI,2*Math.PI,3*Math.PI],ff:[4.7300407449,7.8532046241,10.9956078380],fp:[3.9266023120,7.0685827456,10.2101761228]};
+function beamShape(bc,beta,xi){
+ if(bc==="ss")return Math.sin(beta*xi);
+ const s=(bc==="cant")?(Math.cosh(beta)+Math.cos(beta))/(Math.sinh(beta)+Math.sin(beta))
+        :(bc==="ff")?(Math.cosh(beta)-Math.cos(beta))/(Math.sinh(beta)-Math.sin(beta))
+        :(Math.cosh(beta)-Math.cos(beta))/(Math.sinh(beta)-Math.sin(beta));
+ return (Math.cosh(beta*xi)-Math.cos(beta*xi))-s*(Math.sinh(beta*xi)-Math.sin(beta*xi));
+}
+function beamCalc(){
+ const bc=$("bc").value,E=num("E")*1e9,I=num("I")*1e-6,L=num("L"),A=num("Asec")*1e-4,rho=num("rho");
+ if(!(E>0&&I>0&&L>0&&A>0&&rho>0)){$("beamWarn").textContent=lang==="ar"?"كل مدخلات العارضة يجب أن تكون موجبة.":"All beam inputs must be positive.";S.beamOk=false;
+  clearIds(["rBf1","rBf2","rBf3","rBeta","rKbeam","rWave","rRhoA","kBeam"]);clearPlot("beamPlot");Object.assign(S,{beamF:null});return;}
+ $("beamWarn").textContent="";S.beamOk=true;
+ const betas=BETA[bc],rhoA=rho*A,base=Math.sqrt(E*I/rhoA)/(2*Math.PI*L*L);
+ const fs=betas.map(b=>b*b*base);
+ if(!fs.every(Number.isFinite)){S.beamOk=false;$("beamWarn").textContent=lang==="ar"?"فيض عددي في العارضة لهذه المدخلات المتطرفة.":"Numerical overflow in the beam for these extreme inputs.";
+  clearIds(["rBf1","rBf2","rBf3","rBeta","rKbeam","rWave","rRhoA","kBeam"]);clearPlot("beamPlot");Object.assign(S,{beamF:null});return;}
+ setRes("rBf1",fs[0]);setRes("rBf2",fs[1]);setRes("rBf3",fs[2]);
+ setRes("rBeta",betas.map(b=>fmt(b,5)).join(" / "));
+ const kStatic={cant:3,ss:48,ff:192,fp:768/7}[bc]*(I/(L**3))*E;
+ if(!Number.isFinite(kStatic)){S.beamOk=false;}
+ setRes("rKbeam",kStatic);setRes("rWave",Math.sqrt(E/rho));setRes("rRhoA",rhoA);
+ const series=betas.map((b,i)=>{const pts=[];let mx=0;const raw=[];
+  for(let j=0;j<=120;j++){const xi=j/120,v=beamShape(bc,b,xi);raw.push([xi,v]);mx=Math.max(mx,Math.abs(v));}
+  for(const p of raw)pts.push([p[0],mx>0?p[1]/mx:0]);
+  return {pts,label:(lang==="ar"?"نمط ":"mode ")+(i+1)+" "+fmt(fs[i],3)+" Hz"};});
+ plot($("beamPlot"),series,{xmin:0,xmax:1,xlabel:"x/L",ylabel:"φ (norm.)"});
+ Object.assign(S,{beamF:fs,beamBc:bc});
+ setKpi("kBeam",fs[0]);
+}
+function jefCalc(){
+ const m=num("jm"),k=num("jk"),z=num("jz"),e=num("je")/1000,N=num("jN");
+ if(!(m>0&&k>0&&z>=0&&e>=0&&N>=0)){$("jefWarn").textContent=lang==="ar"?"يلزم m>0 وk>0 وζ≥0 وe≥0 وN≥0.":"Need m>0, k>0, ζ≥0, e≥0, N≥0.";S.jefOk=false;
+  clearIds(["rNc","rJr","rJx","rJphi","rJf","rJmargin","rJstate","kNc","kMargin"]);clearPlot("jefPlot");Object.assign(S,{Nc:null,jefXmm:null,jefMargin:null});return;}
+ S.jefOk=true;
+ const wn=Math.sqrt(k/m),Nc=wn*60/(2*Math.PI),Om=N*2*Math.PI/60,r=Om/wn;
+ if(!Number.isFinite(Nc)){S.jefOk=false;$("jefWarn").textContent=lang==="ar"?"فيض عددي في دوّار Jeffcott لهذه المدخلات المتطرفة.":"Numerical overflow in the Jeffcott rotor for these extreme inputs.";
+  clearIds(["rNc","rJr","rJx","rJphi","rJf","rJmargin","rJstate","kNc","kMargin"]);clearPlot("jefPlot");Object.assign(S,{Nc:null,jefXmm:null,jefMargin:null});return;}
+ const den=Math.sqrt((1-r*r)**2+(2*z*r)**2);
+ const X=den>0?e*r*r/den*1000:(e===0?0:Infinity);
+ const phi=(den===0||e===0)?null:Math.atan2(2*z*r,1-r*r)*180/Math.PI;
+ if(den===0)S.singular=true;
+ const F=m*e*Om*Om,margin=Math.abs(N-Nc)/Nc*100;
+ const state=margin<20?(lang==="ar"?"داخل نطاق ±20% حول الحرجة — تحذير":"Inside ±20% band around critical — warning"):(N<Nc?(lang==="ar"?"تحت الحرجة بهامش كافٍ (إرشادي)":"Below critical with margin (rule of thumb)"):(lang==="ar"?"فوق الحرجة بهامش كافٍ (إرشادي)":"Above critical with margin (rule of thumb)"));
+ $("jefWarn").textContent=margin<20?(lang==="ar"?"تحذير: سرعة التشغيل قريبة من السرعة الحرجة ضمن ±20% (قاعدة إرشادية موسومة).":"Warning: operating speed is within ±20% of critical (labelled rule of thumb)."):"";
+ setRes("rNc",Nc);setRes("rJr",r);setRes("rJx",X);setRes("rJphi",phi===null?"—":phi);setRes("rJf",F);setRes("rJmargin",margin);setRes("rJstate",state);
+ const pts=[];let peakX=0;for(let i=0;i<=600;i++){const rr=2.5*i/600;const d=Math.sqrt((1-rr*rr)**2+(2*z*rr)**2);
+  const xv=d>0?e*rr*rr/d*1000:NaN;if(Number.isFinite(xv))peakX=Math.max(peakX,xv);pts.push([rr*Nc,xv]);}
+ const yCap=Math.max(0.05,Math.min(peakX*1.15||0.05,Math.max(0.1,(Number.isFinite(X)?X:0.1)*2.2)));
+ const ptsP=[];for(let i=0;i<=300;i++){const rr=2.5*i/300;ptsP.push([rr*Nc,Math.atan2(2*z*rr,1-rr*rr)/Math.PI*yCap]);}
+ plot($("jefPlot"),[{pts,label:lang==="ar"?"X (mm)":"X (mm)"},{pts:ptsP,color:"#c084fc",dash:[5,4],label:lang==="ar"?"الطور 0–180° (مقيّس)":"phase 0–180° (scaled)"}],
+  {xmin:0,xmax:2.5*Nc,ymin:0,ymax:yCap,marker:[N,X],markerLabel:"N="+fmt(N,4),
+   note:den===0?(lang==="ar"?"قمة الحرجة غير محدودة ∞":"critical peak unbounded ∞"):(peakX>yCap||X>yCap)?(lang==="ar"?"قمة الحرجة مقصوصة: ":"critical peak clipped: ")+fmt(Math.max(peakX,Number.isFinite(X)?X:0),3)+" mm":"",xlabel:"rpm",ylabel:"mm"});
+ Object.assign(S,{Nc,jefXmm:X,jefMargin:margin});
+ setKpi("kNc",Nc);setKpi("kMargin",margin);
+}
+// complex helpers
+const C=(a,deg)=>({re:a*Math.cos(deg*Math.PI/180),im:a*Math.sin(deg*Math.PI/180)});
+const cSub=(a,b)=>({re:a.re-b.re,im:a.im-b.im});
+const cDiv=(a,b)=>{const d=b.re*b.re+b.im*b.im;return{re:(a.re*b.re+a.im*b.im)/d,im:(a.im*b.re-a.re*b.im)/d};};
+const cAbs=a=>Math.hypot(a.re,a.im);
+const cAng=a=>{let d=Math.atan2(a.im,a.re)*180/Math.PI;if(d<0)d+=360;return d;};
+function balCalc(){
+ const V0=C(num("bV0"),num("bP0")),V1=C(num("bV1"),num("bP1")),T=C(num("bT"),num("bTa"));
+ let ok=[num("bV0"),num("bP0"),num("bV1"),num("bP1"),num("bT"),num("bTa")].every(Number.isFinite)&&num("bT")>0&&num("bV0")>=0&&num("bV1")>=0;
+ let W=null,alpha=null;
+ if(ok){alpha=cDiv(cSub(V1,V0),T);
+  const relTol=1e-12*(cAbs(V0)+cAbs(V1))/num("bT");
+  if(cAbs(V0)===0){W={re:0,im:0};}
+  else if(cAbs(alpha)<=relTol)ok=false;
+  else W=cDiv({re:-V0.re,im:-V0.im},alpha);
+  if(W&&!Number.isFinite(cAbs(W)))ok=false;}
+ // two-plane
+ const VA=C(num("tVA"),num("tPA")),VB=C(num("tVB"),num("tPB"));
+ const T1=C(num("tT1"),num("tT1a")),T2=C(num("tT2"),num("tT2a"));
+ const dA1=C(num("tA1"),num("tPA1")),dB1=C(num("tB1"),num("tPB1")),dA2=C(num("tA2"),num("tPA2")),dB2=C(num("tB2"),num("tPB2"));
+ const twoIds=["tVA","tPA","tVB","tPB","tT1","tT1a","tA1","tPA1","tB1","tPB1","tT2","tT2a","tA2","tPA2","tB2","tPB2"];
+ const ampIds=["tVA","tVB","tA1","tB1","tA2","tB2"];
+ let twoOk=twoIds.every(id=>Number.isFinite(num(id)))&&num("tT1")>0&&num("tT2")>0&&ampIds.every(id=>num(id)>=0);
+ let W1=null,W2=null,detAbs=null;
+ if(twoOk){
+  const a11=cDiv(dA1,T1),a21=cDiv(dB1,T1),a12=cDiv(dA2,T2),a22=cDiv(dB2,T2);
+  const det={re:a11.re*a22.re-a11.im*a22.im-(a12.re*a21.re-a12.im*a21.im),
+             im:a11.re*a22.im+a11.im*a22.re-(a12.re*a21.im+a12.im*a21.re)};
+  detAbs=cAbs(det);
+  const detScale=cAbs(a11)*cAbs(a22)+cAbs(a12)*cAbs(a21);
+  if(!Number.isFinite(detAbs)||detAbs<=1e-12*detScale)twoOk=false;
+  else{
+   const rhsA={re:-VA.re,im:-VA.im},rhsB={re:-VB.re,im:-VB.im};
+   const n1={re:rhsA.re*a22.re-rhsA.im*a22.im-(a12.re*rhsB.re-a12.im*rhsB.im),
+             im:rhsA.re*a22.im+rhsA.im*a22.re-(a12.re*rhsB.im+a12.im*rhsB.re)};
+   const n2={re:a11.re*rhsB.re-a11.im*rhsB.im-(rhsA.re*a21.re-rhsA.im*a21.im),
+             im:a11.re*rhsB.im+a11.im*rhsB.re-(rhsA.re*a21.im+rhsA.im*a21.re)};
+   W1=cDiv(n1,det);W2=cDiv(n2,det);
+   if(![cAbs(W1),cAbs(W2)].every(Number.isFinite)){twoOk=false;W1=W2=null;}
+  }
+ }
+ const implausible=(W&&cAbs(W)>100000)||(W1&&cAbs(W1)>100000)||(W2&&cAbs(W2)>100000);S.balImplausible=!!implausible;
+ $("balWarn").textContent=(!ok||!twoOk)?(lang==="ar"?"تحذير: معامل تأثير صفري/مصفوفة مفردة أو مدخلات غير صالحة — أعد قياس التجربة.":"Warning: zero influence coefficient / singular matrix or invalid inputs — repeat the trial measurement.")
+  :implausible?(lang==="ar"?"تحذير: كتلة تصحيح ضخمة غير معقولة (>100 kg) — النظام شبه مفرد، أعد قياس التجربة قبل أي تركيب.":"Warning: implausibly huge correction mass (>100 kg) — near-singular system, repeat the trial measurement before fitting anything."):"";
+ S.balOk=ok&&twoOk;
+ if(W){setRes("rBalM",cAbs(W));setRes("rBalA",cAng(W));setRes("rAlpha",cAbs(alpha));
+  const resid=cAbs({re:V0.re+alpha.re*W.re-alpha.im*W.im,im:V0.im+alpha.re*W.im+alpha.im*W.re});
+  setRes("rBalRes",resid);S.balMass=cAbs(W);S.balAngle=cAng(W);setKpi("kBal",cAbs(W));}
+ else{setRes("rBalM","—");setRes("rBalA","—");setRes("rAlpha","—");setRes("rBalRes","—");setKpi("kBal","—");S.balMass=null;S.balAngle=null;}
+ if(W1&&W2){setRes("rW1",fmt(cAbs(W1))+" g @ "+fmt(cAng(W1))+"°");setRes("rW2",fmt(cAbs(W2))+" g @ "+fmt(cAng(W2))+"°");S.W1={g:cAbs(W1),deg:cAng(W1)};S.W2={g:cAbs(W2),deg:cAng(W2)};}
+ else{setRes("rW1","—");setRes("rW2","—");S.W1=null;S.W2=null;}
+ setRes("rBalCond",detAbs===null?"—":detAbs);
+}
+// ---------- CSV ----------
+let csvData=null,csvSynthetic=false,sampleText=null,analyzedText=null,lastCsvWarn=null;
+function parseCsvStrict(text){
+ const rows=[];let i=0,field="",row=[],inQ=false,fieldQuoted=false,lineHas=false,justClosed=false;
+ const pushField=()=>{row.push(field);field="";fieldQuoted=false;justClosed=false;};
+ const pushRow=()=>{pushField();if(!(row.length===1&&row[0].trim()==="")){rows.push(row);if(rows.length>20002)throw new Error("many");}row=[];lineHas=false;};
+ while(i<text.length){const ch=text[i];
+  if(inQ){if(ch==='"'){if(text[i+1]==='"'){field+='"';i+=2;continue;}inQ=false;justClosed=true;i++;continue;}field+=ch;i++;continue;}
+  if(justClosed&&ch!==","&&ch!=="\n"&&ch!=="\r"&&ch!==" "&&ch!=="\t")throw new Error("quote");
+  if(ch==='"'){if(field.trim()!==""||fieldQuoted)throw new Error("quote");inQ=true;fieldQuoted=true;lineHas=true;i++;continue;}
+  if(ch===","){pushField();lineHas=true;i++;continue;}
+  if(ch==="\n"||ch==="\r"){if(ch==="\r"&&text[i+1]==="\n")i++;pushRow();i++;continue;}
+  field+=ch;if(ch.trim()!=="")lineHas=true;i++;}
+ if(inQ)throw new Error("quote");
+ if(lineHas||field!==""||row.length)pushRow();
+ if(rows.length<8)throw new Error("few");
+ if(rows.length>20002)throw new Error("many");
+ const parseNum=s=>{const t=String(s).trim();if(t===""||!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(t))return NaN;const v=Number(t);return v;};
+ let start=0;
+ const h0=parseNum(rows[0][0]),h1=parseNum(rows[0][1]);
+ if(!Number.isFinite(h0)||!Number.isFinite(h1)){
+  const isHeaderCell=v=>{const t=String(v).trim();return /[A-Za-z\u0600-\u06FF]/.test(t)&&!/^[=+\-@\d]/.test(t)&&!/^(nan|infinity|inf)$/i.test(t);};
+  if(rows[0].length===2&&isHeaderCell(rows[0][0])&&isHeaderCell(rows[0][1]))start=1;
+  else throw new Error("nan");
+ }
+ const t=[],x=[];
+ for(let r=start;r<rows.length;r++){
+  if(rows[r].length!==2)throw new Error("cols");
+  const tv=parseNum(rows[r][0]),xv=parseNum(rows[r][1]);
+  if(!Number.isFinite(tv)||!Number.isFinite(xv))throw new Error("nan");
+  if(Math.abs(tv)>1e9||Math.abs(xv)>1e12)throw new Error("overflow");
+  if(t.length&&!(tv>t[t.length-1]))throw new Error("time");
+  t.push(tv);x.push(xv);}
+ if(t.length<8)throw new Error("few");
+ if(t.length>20000)throw new Error("many");
+ return {t,x};
+}
+function clearCsvResults(){["rCsvN","rCsvFs","rCsvPeaks","rCsvFn","rCsvFnZ","rCsvZeta","rCsvRmse","rCsvRms"].forEach(id=>setRes(id,"—"));
+ clearPlot("csvPlot");$("csvTag").hidden=true;csvSynthetic=false;Object.assign(S,{csvN:null,csvFn:null,csvFd:null,csvZeta:null,csvRmse:null,csvSynthetic:false});}
+function analyzeCsv(){
+ const warn=$("csvWarn");warn.textContent="";lastCsvWarn=null;
+ csvSynthetic=sampleText!==null&&$("csvText").value===sampleText;
+ let d;
+ try{if($("csvText").value.length>2000000)throw new Error("many");d=parseCsvStrict($("csvText").value);}
+ catch(e){const msgs={quote:["اقتباس CSV مشوّه — رُفضت البيانات.","Malformed CSV quoting — data rejected."],
+  few:["صفوف غير كافية (يلزم 8 على الأقل).","Too few rows (need at least 8)."],
+  many:["تجاوز الحد الأقصى 20000 صف.","Exceeds 20000 row limit."],
+  cols:["يلزم عمودان بالضبط في كل صف.","Exactly two columns required per row."],
+  nan:["قيمة غير رقمية أو غير منتهية — رُفضت.","Non-numeric or non-finite value — rejected."],
+  overflow:["قيمة فيض خارج النطاق المقبول — رُفضت.","Overflow value outside accepted range — rejected."],
+  time:["الزمن يجب أن يكون متزايداً تماماً.","Time must be strictly increasing."]};
+  const m=msgs[e.message]||msgs.nan;lastCsvWarn=m;warn.textContent=lang==="ar"?m[0]:m[1];csvData=null;S.csvOk=false;analyzedText=null;clearCsvResults();return;}
+ csvData=d;S.csvOk=true;analyzedText=$("csvText").value;
+ const {t,x}=d,n=t.length;
+ const dts=[];for(let i=1;i<n;i++)dts.push(t[i]-t[i-1]);
+ const sorted=[...dts].sort((a,b)=>a-b),dtMed=sorted[Math.floor(sorted.length/2)];
+ const mean=x.reduce((a,b)=>a+b,0)/n;
+ const xc=x.map(v=>v-mean);
+ const rms=Math.sqrt(x.reduce((a,b)=>a+b*b,0)/n);
+ // zero crossings upward (robust period estimate first)
+ let zc=[];const maxAbs=xc.reduce((m,v)=>Math.max(m,Math.abs(v)),0),thr=0.1*maxAbs;let armed=xc[0]<-thr;
+ for(let i=1;i<n;i++){if(xc[i]<-thr)armed=true;
+  if(armed&&xc[i-1]<0&&xc[i]>=0){const f=xc[i-1]/(xc[i-1]-xc[i]);zc.push(t[i-1]+f*(t[i]-t[i-1]));armed=false;}}
+ let Tz=null;if(zc.length>=2){const ps=[];for(let i=1;i<zc.length;i++)ps.push(zc[i]-zc[i-1]);ps.sort((a,b)=>a-b);Tz=ps[Math.floor(ps.length/2)];}
+ // positive peak candidates, then keep highest per 0.6*Tz window and above 3% of max
+ let cand=[];
+ for(let i=1;i<n-1;i++){if(xc[i]>0&&xc[i]>=xc[i-1]&&xc[i]>xc[i+1])cand.push({t:t[i],a:xc[i]});}
+ const maxA=cand.reduce((m,p)=>Math.max(m,p.a),0);
+ cand=cand.filter(p=>p.a>=0.05*maxA);
+ let peaks=[];
+ if(Tz&&Tz>0){for(const p of cand){const last=peaks[peaks.length-1];
+   if(last&&p.t-last.t<0.6*Tz){if(p.a>last.a)peaks[peaks.length-1]=p;}
+   else peaks.push(p);}}
+ else peaks=cand;
+ let fnPeak=null,fnZero=null,zeta=null,rmse=null;
+ if(peaks.length>=2){const periods=[];for(let i=1;i<peaks.length;i++)periods.push(peaks[i].t-peaks[i-1].t);
+  periods.sort((a,b)=>a-b);const T=periods[Math.floor(periods.length/2)];if(T>0)fnPeak=1/T;}
+ if(zc.length>=2){const periods=[];for(let i=1;i<zc.length;i++)periods.push(zc[i]-zc[i-1]);
+  periods.sort((a,b)=>a-b);const T=periods[Math.floor(periods.length/2)];if(T>0)fnZero=1/T;}
+ const regPeaks=peaks.filter(p=>p.a>=0.08*(peaks[0]?peaks[0].a:0));
+ if(regPeaks.length>=3){
+  const xs=regPeaks.map((_,i)=>i),ys=regPeaks.map(p=>Math.log(p.a));
+  const mx=xs.reduce((a,b)=>a+b,0)/xs.length,my=ys.reduce((a,b)=>a+b,0)/ys.length;
+  let sxy=0,sxx=0;xs.forEach((v,i)=>{sxy+=(v-mx)*(ys[i]-my);sxx+=(v-mx)**2;});
+  const slope=sxx>0?sxy/sxx:0,delta=-slope;
+  if(delta>0)zeta=delta/Math.sqrt(4*Math.PI*Math.PI+delta*delta);
+  else if(delta===0)zeta=0;
+  // decay fit
+  const fn=fnPeak||fnZero;
+  if(fn&&zeta!==null){
+   const wd=2*Math.PI*fn,wn=wd/Math.sqrt(Math.max(1e-12,1-zeta*zeta));
+   const A=Math.exp(my-slope*mx);
+   const t0=regPeaks[0].t;
+   let se=0;for(let i=0;i<n;i++){const model=A*Math.exp(-zeta*wn*(t[i]-t0))*Math.cos(wd*(t[i]-t0));se+=(xc[i]-model)**2;}
+   rmse=Math.sqrt(se/n);
+  }
+ }
+ const fd=fnPeak,fnCorr=(fd&&zeta!==null&&zeta<1)?fd/Math.sqrt(1-zeta*zeta):null;
+ const unit=$("csvKind").value==="acc"?"m/s²":"mm";
+ setRes("rCsvN",n);setRes("rCsvFs",dtMed>0?1/dtMed:null);setRes("rCsvPeaks",peaks.length);
+ setRes("rCsvFn",fd===null?"—":fmt(fd)+(fnCorr?" → fn "+fmt(fnCorr):""));
+ setRes("rCsvFnZ",fnZero);setRes("rCsvZeta",zeta);
+ setRes("rCsvRmse",rmse===null?"—":fmt(rmse)+" "+unit);setRes("rCsvRms",fmt(rms)+" "+unit);
+ if(peaks.length<3){lastCsvWarn=["قمم موجبة غير كافية لتقدير ζ (يلزم 3 على الأقل) — تحقق من طول القياس ونوعه.","Too few positive peaks to estimate ζ (need at least 3) — check record length and kind."];warn.textContent=lang==="ar"?lastCsvWarn[0]:lastCsvWarn[1];}
+ else if(zeta===null){lastCsvWarn=["تعذّر تقدير ζ: سعة القمم لا تضمحل (δ≤0) أو قمم صالحة غير كافية.","Could not estimate ζ: peak amplitude does not decay (δ≤0) or too few usable peaks."];warn.textContent=lang==="ar"?lastCsvWarn[0]:lastCsvWarn[1];}
+ else if(rmse!==null&&rmse>0.5*Math.sqrt(xc.reduce((a,b)=>a+b*b,0)/n)){lastCsvWarn=["تحذير جودة: RMSE الملاءمة كبير نسبة إلى RMS — القياس قد يحوي أنماطاً متعددة أو ضوضاء قوية.","Quality warning: fit RMSE is large relative to RMS — the measurement may contain multiple modes or strong noise."];warn.textContent=lang==="ar"?lastCsvWarn[0]:lastCsvWarn[1];}
+ const tag=$("csvTag");
+ if(csvSynthetic){tag.hidden=false;tag.textContent=lang==="ar"?"عيّنة اصطناعية موسومة صراحة — مولّدة رياضياً للتجربة، ليست قياساً حقيقياً.":"Explicitly labelled synthetic sample — mathematically generated for trial, not a real measurement.";}
+ else{tag.hidden=false;tag.textContent=lang==="ar"?"بيانات مدخلة من المستخدم — حُلّلت محلياً على الجهاز فقط.":"User-supplied data — analysed locally on this device only.";}
+ const step=Math.max(1,Math.floor(n/900));const pts=[];for(let i=0;i<n;i+=step)pts.push([t[i],x[i]]);
+ plot($("csvPlot"),[{pts,label:$("csvKind").value==="acc"?"m/s²":"mm"}],{xlabel:lang==="ar"?"الزمن (s)":"time (s)"});
+ Object.assign(S,{csvN:n,csvFn:fnCorr,csvFd:fd,csvZeta:zeta,csvRmse:rmse,csvSynthetic});
+ logEv("حُلّل CSV: "+n+" عيّنة","CSV analysed: "+n+" samples");
+}
+// ---------- export ----------
+function cleanDeep(v){if(typeof v==="number")return Number.isFinite(v)?v:null;
+ if(Array.isArray(v))return v.map(cleanDeep);
+ if(v&&typeof v==="object"){const o={};for(const k in v)o[k]=cleanDeep(v[k]);return o;}return v;}
+function exportData(){
+ const core=[S.fn,S.zeta,S.r,S.Xmm,S.TR,S.f1_2dof,S.f2_2dof,S.Nc,S.jefXmm,S.balMass,...(S.beamF||[])];
+ const valid=!!(S.sdofOk&&S.harmOk&&S.twoOk&&S.beamOk&&S.jefOk&&S.balOk&&!S.balImplausible&&!S.singular&&core.every(v=>v===null||v===undefined||Number.isFinite(v)));
+ return {lab:"LAB 26 Mechanical Vibrations & Rotordynamics",developer:"المطور مرتضى / Developer Mortada",valid,
+  sdof:{fn_Hz:S.fn,zeta:S.zeta,wd_rad_s:S.wd,logDecrement:S.delta,settling2pct_s:Number.isFinite(S.ts)?S.ts:null},
+  harmonic:{r:S.r,X_mm:S.Xmm,phase_deg:S.phiDeg,transmissibility:S.TR},
+  twoDof:{f1_Hz:S.f1_2dof,f2_Hz:S.f2_2dof,mu:S.mu},
+  beam:{bc:S.beamBc,f_Hz:S.beamF},
+  jeffcott:{Nc_rpm:S.Nc,X_mm:S.jefXmm,margin_pct:S.jefMargin,model:"simplified Jeffcott (labelled)"},
+  balancing:{single_g:S.balMass,single_deg:S.balAngle,plane1:S.W1,plane2:S.W2},
+  csv:csvData?{n:S.csvN,fd_Hz:S.csvFd,fn_Hz:S.csvFn,zeta:S.csvZeta,rmse:S.csvRmse,synthetic:!!S.csvSynthetic}:null,
+  note:"Educational simplified models, labelled. No real measurements claimed."};
+}
+const _exportDataRaw=exportData;exportData=function(){return cleanDeep(_exportDataRaw());};
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);}
+const csvCell=v=>{let s=v===null||v===undefined?"":String(v);if(/^\s*[=+\-@\t\r|%]/.test(s)&&!/^-?\d/.test(s.trim()))s="'"+s;if(/[",\n\r]/.test(s))s='"'+s.replace(/"/g,'""')+'"';return s;};
+$("expCsv").addEventListener("click",()=>{
+ const d=exportData();const rows=[["key","value"]];
+ const flat=(o,p)=>{for(const k in o){const v=o[k];if(v&&typeof v==="object"&&!Array.isArray(v))flat(v,p+k+".");else rows.push([p+k,Array.isArray(v)?v.join(";"):v]);}};
+ flat(d,"");download("lab26-vibrations.csv","\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\n"),"text/csv;charset=utf-8");
+ logEv("صُدّر CSV","CSV exported");});
+$("expJson").addEventListener("click",()=>{download("lab26-vibrations.json",JSON.stringify(exportData(),null,2),"application/json");logEv("صُدّر JSON","JSON exported");});
+// ---------- CSV events ----------
+$("csvAnalyze").addEventListener("click",()=>{analyzeCsv();});
+$("csvClear").addEventListener("click",()=>{$("csvText").value="";$("csvFile").value="";csvData=null;csvSynthetic=false;sampleText=null;analyzedText=null;S.csvOk=false;$("csvWarn").textContent="";lastCsvWarn=null;
+ clearCsvResults();logEv("مُسحت بيانات CSV","CSV data cleared");});
+$("csvSample").addEventListener("click",()=>{
+ const fn=5,z=0.04,wn=2*Math.PI*fn/Math.sqrt(1-z*z),wd=2*Math.PI*fn;
+ let out="time,value\n";for(let i=0;i<=600;i++){const t=i*0.005;const v=18*Math.exp(-z*wn*t)*Math.cos(wd*t);out+=t.toFixed(3)+","+v.toFixed(5)+"\n";}
+ $("csvText").value=out;$("csvKind").value="disp";sampleText=out;analyzeCsv();
+ logEv("حُمّلت عيّنة اصطناعية موسومة","Labelled synthetic sample loaded");});
+$("csvFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+ if(f.size>5*1024*1024){lastCsvWarn=["الملف أكبر من 5MB — رُفض.","File larger than 5MB — rejected."];$("csvWarn").textContent=lang==="ar"?lastCsvWarn[0]:lastCsvWarn[1];csvData=null;S.csvOk=false;clearCsvResults();return;}
+ const rd=new FileReader();rd.onload=()=>{$("csvText").value=String(rd.result||"");analyzeCsv();};rd.readAsText(f);});
+$("csvText").addEventListener("input",()=>{if(csvData&&$("csvText").value!==analyzedText){csvData=null;S.csvOk=false;clearCsvResults();
+ lastCsvWarn=["عُدّل نص CSV — اضغط «حلّل البيانات» لتحديث النتائج.","CSV text edited — press Analyse to refresh results."];$("csvWarn").textContent=lang==="ar"?lastCsvWarn[0]:lastCsvWarn[1];}});
+$("csvKind").addEventListener("change",()=>{if(sampleText!==null&&$("csvText").value===sampleText&&$("csvKind").value!=="disp"){$("csvKind").value="disp";
+  lastCsvWarn=["العيّنة الاصطناعية إزاحة (mm) — أُبقي النوع كما هو.","The synthetic sample is displacement (mm) — kind kept as is."];$("csvWarn").textContent=lang==="ar"?lastCsvWarn[0]:lastCsvWarn[1];return;}
+ if(csvData&&$("csvText").value===analyzedText)analyzeCsv();});
+// ---------- recompute ----------
+function recompute(){S.singular=false;sdofCalc();harmCalc();twoCalc();beamCalc();jefCalc();balCalc();}
+let logTimer=null,rafPending=false;
+function scheduleRecompute(){if(rafPending)return;rafPending=true;requestAnimationFrame(()=>{rafPending=false;recompute();});}
+document.querySelectorAll("input[type=number],select#bc").forEach(el=>{
+ el.addEventListener("input",()=>{scheduleRecompute();
+  clearTimeout(logTimer);logTimer=setTimeout(()=>logEv("حُدّثت المدخلات وأُعيد الحساب","Inputs updated and recomputed"),900);});});
+let resizeTimer=null;
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{recompute();if(csvData&&$("csvText").value===analyzedText)analyzeCsv();},200);});
+// ---------- language ----------
+function setLang(l){
+ lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(el=>{el.textContent=l==="ar"?el.dataset.ar:el.dataset.en;});
+ document.querySelectorAll("option[data-ar]").forEach(el=>{el.textContent=l==="ar"?el.dataset.ar:el.dataset.en;});
+ $("langAr").setAttribute("aria-pressed",l==="ar"?"true":"false");
+ $("langEn").setAttribute("aria-pressed",l==="en"?"true":"false");
+ $("sabInput").placeholder=l==="ar"?"اسأل صابونة…":"Ask Sabouna…";
+ $("sabInput").setAttribute("aria-label",l==="ar"?"اسأل صابونة AI":"Ask Sabouna AI");
+ $("sabBtn").setAttribute("aria-label",l==="ar"?"صابونة AI":"Sabouna AI");
+ $("sabPanel").setAttribute("aria-label",l==="ar"?"صابونة AI":"Sabouna AI");
+ $("sabMsgs").setAttribute("aria-label",l==="ar"?$("sabMsgs").dataset.arLabel:$("sabMsgs").dataset.enLabel);
+ document.title=l==="ar"?"LAB 26 — مختبر الاهتزازات الميكانيكية وديناميكا الدوّارات":"LAB 26 — Mechanical Vibrations & Rotordynamics Lab";
+ buildQuick();renderLog();recompute();
+ const plotLabels={sdofPlot:["رسم استجابة SDOF الزمنية","SDOF time response plot"],trPlot:["رسم النفاذية مقابل نسبة التردد","Transmissibility versus frequency ratio plot"],modePlot:["رسم أشكال أنماط درجتي الحرية","Two degree of freedom mode shapes plot"],beamPlot:["رسم أشكال أنماط العارضة","Beam mode shapes plot"],jefPlot:["رسم استجابة عدم اتزان Jeffcott مقابل السرعة","Jeffcott unbalance response versus speed plot"],csvPlot:["رسم قياس CSV","CSV measurement plot"]};
+ for(const id in plotLabels){const el=$(id);if(el)el.setAttribute("aria-label",l==="ar"?plotLabels[id][0]:plotLabels[id][1]);}
+ if(csvData&&$("csvText").value===analyzedText)analyzeCsv();
+ else{if(lastCsvWarn)$("csvWarn").textContent=l==="ar"?lastCsvWarn[0]:lastCsvWarn[1];
+  if(!$("csvTag").hidden)$("csvTag").textContent=csvSynthetic?(l==="ar"?"عيّنة اصطناعية موسومة صراحة — مولّدة رياضياً للتجربة، ليست قياساً حقيقياً.":"Explicitly labelled synthetic sample — mathematically generated for trial, not a real measurement."):(l==="ar"?"بيانات مدخلة من المستخدم — حُلّلت محلياً على الجهاز فقط.":"User-supplied data — analysed locally on this device only.");}
+}
+$("langAr").addEventListener("click",()=>setLang("ar"));
+$("langEn").addEventListener("click",()=>setLang("en"));
+// ---------- Sabouna AI ----------
+const sabHistory=[];
+const KB=[
+ {keys:["ترددي","التردد الطبيعي","تردد طبيعي","natural frequency","fn"],ar:()=>`ترددك الطبيعي الحالي fn = ${fmt(S.fn)} Hz وωn = ${fmt(S.wn)} rad/s من ωn=√(k/m). ارفع الصلابة أو خفّض الكتلة لرفعه.`,en:()=>`Your current natural frequency fn = ${fmt(S.fn)} Hz, ωn = ${fmt(S.wn)} rad/s from ωn=√(k/m). Raise stiffness or lower mass to increase it.`},
+ {keys:["تخميد","damping","zeta","ζ","تناقص لوغاريتمي","log decrement"],ar:()=>`نسبة التخميد الحالية ζ = ${fmt(S.zeta)} والتناقص اللوغاريتمي δ = ${fmt(S.delta)}. ζ صغيرة تعني رنيناً حاداً واضمحلالاً بطيئاً.`,en:()=>`Current damping ratio ζ = ${fmt(S.zeta)}, log decrement δ = ${fmt(S.delta)}. Small ζ means a sharp resonance and slow decay.`},
+ {keys:["عزل الاهتزاز","isolation","نفاذية","transmissibility","رنين","resonance"],ar:()=>`نسبة التردد r = ${fmt(S.r)} والنفاذية TR = ${fmt(S.TR)}. العزل يبدأ فقط عند r>√2، وقرب r=1 يحدث تكبير رنيني.`,en:()=>`Frequency ratio r = ${fmt(S.r)}, transmissibility TR = ${fmt(S.TR)}. Isolation starts only at r>√2; near r=1 resonance amplifies.`},
+ {keys:["درجتي الحرية","2dof","ممتص","absorber","أشكال الأنماط","mode shape"],ar:()=>`ترددا نظام درجتي الحرية: f₁ = ${fmt(S.f1_2dof)} Hz وf₂ = ${fmt(S.f2_2dof)} Hz، ونسبة كتلة الممتص μ = ${fmt(S.mu)}.`,en:()=>`Two-DOF frequencies: f₁ = ${fmt(S.f1_2dof)} Hz, f₂ = ${fmt(S.f2_2dof)} Hz, absorber mass ratio μ = ${fmt(S.mu)}.`},
+ {keys:["عارضة","beam","كابولي","cantilever"],ar:()=>`ترددات العارضة الحالية: ${S.beamF?S.beamF.map(f=>fmt(f)).join(" / "):"—"} Hz بشروط حدود ${{cant:"كابولي",ss:"مسند بسيط",ff:"مثبت–مثبت",fp:"مثبت–مسند"}[S.beamBc]||""} (أويلر–برنولي).`,en:()=>`Current beam frequencies: ${S.beamF?S.beamF.map(f=>fmt(f)).join(" / "):"—"} Hz, boundary ${{cant:"cantilever",ss:"simply supported",ff:"fixed–fixed",fp:"fixed–pinned"}[S.beamBc]||""} (Euler–Bernoulli).`},
+ {keys:["jeffcott","سرعة حرجة","critical speed","عدم اتزان","unbalance","rotor"],ar:()=>`سرعة Jeffcott الحرجة Nc = ${fmt(S.Nc)} rpm، سعة القرص الحالية ${fmt(S.jefXmm)} mm، هامش الفصل ${fmt(S.jefMargin)}%. نموذج مبسط موسوم بلا محامل أو جيروسكوب.`,en:()=>`Jeffcott critical speed Nc = ${fmt(S.Nc)} rpm, current disc amplitude ${fmt(S.jefXmm)} mm, separation margin ${fmt(S.jefMargin)}%. Labelled simplified model without bearings or gyroscopics.`},
+ {keys:["موازنة","balancing","كتلة تصحيح","correction mass"],ar:()=>`كتلة التصحيح أحادية المستوى ${fmt(S.balMass)} g عند ${fmt(S.balAngle)}°. تحقق من اصطلاح زوايا جهازك قبل التركيب على آلة حقيقية.`,en:()=>`Single-plane correction ${fmt(S.balMass)} g at ${fmt(S.balAngle)}°. Verify your instrument angle convention before fitting on a real machine.`},
+ {keys:["csv","تحليل قياس","measurement analysis","قمم القياس"],ar:()=>csvData?`آخر تحليل CSV: ${S.csvN} عيّنة، fn من القمم ${fmt(S.csvFn)} Hz، ζ ${fmt(S.csvZeta)}${S.csvSynthetic?" (عيّنة اصطناعية موسومة)":""}.`:"الصق CSV بعمودين زمن/قيمة في القسم 7 أو جرّب العيّنة الاصطناعية الموسومة، وسأقدّر fn وζ من القمم.",en:()=>csvData?`Last CSV analysis: ${S.csvN} samples, peak fn ${fmt(S.csvFn)} Hz, ζ ${fmt(S.csvZeta)}${S.csvSynthetic?" (labelled synthetic sample)":""}.`:"Paste a two-column time/value CSV in section 7 or try the labelled synthetic sample, and I will estimate fn and ζ from peaks."},
+ {keys:["كيف أستخدم","استخدام المختبر","how to use","this lab","ما هذا المختبر"],ar:()=>"هذا مختبر اهتزازات تفاعلي: ابدأ بلوحة التحكم، غيّر مدخلات كل قسم وشاهد الرسوم، جرّب العزل عند r>√2، افحص هامش سرعة Jeffcott، وحلّل قياس CSV خاصاً بك. كل النماذج المبسطة موسومة وتعليمية.",en:()=>"This is an interactive vibrations lab: start at the dashboard, change each section's inputs and watch the plots, try isolation at r>√2, check the Jeffcott speed margin, and analyse your own CSV measurement. All simplified models are labelled and educational."},
+ {keys:["مطور","developer","مرتضى","mortada","تواصل","contact"],ar:()=>"المطور مرتضى / Developer Mortada. تواصل: Instagram @hd34، ‎+17633422732‎، ‎+447576061496‎.",en:()=>"Developer Mortada / المطور مرتضى. Contact: Instagram @hd34, +17633422732, +447576061496."}
+];
+function wordMatch(text,key){
+ const t=text.toLowerCase(),k=key.toLowerCase();
+ if(k.includes(" "))return t.includes(k);
+ if(/^[a-z0-9]+$/.test(k))return new RegExp("(^|[^a-z0-9])"+k+"([^a-z0-9]|$)").test(t);
+ const tokens=t.split(/[^\u0600-\u06FFa-z0-9ζ]+/).filter(Boolean);
+ return tokens.some(tok=>tok===k||tok==="ال"+k||tok==="و"+k||tok==="وال"+k);
+}
+function sabMsg(text,who){const box=$("sabMsgs");const d=document.createElement("div");d.className="msg "+(who==="user"?"user":"bot");d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;}
+function buildQuick(){
+ const q=$("sabQuick");q.innerHTML="";
+ const items=lang==="ar"?["ما ترددي الطبيعي؟","اشرح العزل والرنين","سرعة Jeffcott الحرجة؟","كيف أستخدم المختبر؟"]:["What is my natural frequency?","Explain isolation and resonance","Jeffcott critical speed?","How do I use this lab?"];
+ items.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.addEventListener("click",()=>{sabAsk(t);});q.appendChild(b);});
+}
+async function sabAsk(text){
+ const msg=(text||"").trim();if(!msg)return;
+ sabMsg(msg,"user");sabHistory.push({role:"user",content:msg});
+ const hit=KB.find(e=>e.keys.some(k=>wordMatch(msg,k)));
+ if(hit){const reply=(!S.sdofOk&&KB.indexOf(hit)<3)?(lang==="ar"?"مدخلات القسم الأول غير صالحة حالياً — أصلحها أولاً وسأجيب من بياناتك الحية.":"Section 1 inputs are currently invalid — fix them first and I will answer from your live data."):(lang==="ar"?hit.ar():hit.en());sabMsg(reply,"sab");sabHistory.push({role:"assistant",content:reply});return;}
+ const thinking=sabMsg(lang==="ar"?"صابونة تفكّر…":"Sabouna is thinking…","sab");
+ try{
+  const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),45000);
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:msg,project:"lab-mechanical-vibrations",lang,history:sabHistory.slice(-10)})});
+  clearTimeout(to);
+  const data=await res.json().catch(()=>({}));
+  const reply=data.reply||data.error||(lang==="ar"?"خدمة صابونة العامة غير متاحة الآن — أسئلة المختبر وبياناتك الحية أجيب عنها محلياً.":"Sabouna's general service is unavailable right now — lab and live-data questions are answered locally.");
+  thinking.textContent=reply;sabHistory.push({role:"assistant",content:reply});
+ }catch(e){
+  thinking.textContent=lang==="ar"?"خدمة صابونة العامة غير متاحة الآن — أسئلة المختبر وبياناتك الحية أجيب عنها محلياً. جرّب سؤالاً عن التردد الطبيعي أو العزل أو السرعة الحرجة.":"Sabouna's general service is unavailable right now — lab and live-data questions are answered locally. Try asking about natural frequency, isolation or critical speed.";
+ }
+ $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;
+}
+$("sabForm").addEventListener("submit",e=>{e.preventDefault();const v=$("sabInput").value;$("sabInput").value="";sabAsk(v);});
+$("sabBtn").addEventListener("click",()=>{const p=$("sabPanel");const open=!p.classList.contains("open");p.classList.toggle("open",open);$("sabBtn").setAttribute("aria-expanded",open?"true":"false");
+ if(open){$("sabInput").focus();logEv("فُتحت صابونة AI","Sabouna AI opened");}});
+function closeSab(){$("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus();}
+$("sabClose").addEventListener("click",closeSab);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sabPanel").classList.contains("open"))closeSab();});
+// eyes follow pointer/touch
+const pupils=document.querySelectorAll(".pupil");let eyeRaf=false,eyeX=0,eyeY=0;
+function moveEyes(){eyeRaf=false;const btn=$("sabBtn").getBoundingClientRect();const cx=btn.left+btn.width/2,cy=btn.top+btn.height/2;
+ const dx=eyeX-cx,dy=eyeY-cy,d=Math.hypot(dx,dy)||1,m=Math.min(4,d/40);
+ pupils.forEach(p=>{p.style.transform=`translate(${dx/d*m}px,${dy/d*m}px)`;});}
+function queueEyes(x,y){eyeX=x;eyeY=y;if(!eyeRaf){eyeRaf=true;requestAnimationFrame(moveEyes);}}
+window.addEventListener("pointermove",e=>queueEyes(e.clientX,e.clientY),{passive:true});
+window.addEventListener("touchmove",e=>{if(e.touches[0])queueEyes(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+// ---------- hero scene: spring-mass + rotor orbit ----------
+(function(){
+ const cv=$("heroCanvas");if(!cv)return;const ctx=cv.getContext("2d");
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let raf=null,t0=performance.now(),heroVisible=true;
+ if("IntersectionObserver" in window)new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;
+  if(heroVisible&&!reduced&&!document.hidden){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}}).observe(cv);
+ function frame(now){
+  const dpr=Math.min(window.devicePixelRatio||1,1.5);
+  const W=cv.clientWidth||800,H=cv.clientHeight||300;
+  if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const t=reduced?0.6:(now-t0)/1000;
+  // waveform backdrop
+  for(let w=0;w<3;w++){ctx.strokeStyle=["rgba(52,211,153,.5)","rgba(125,211,252,.45)","rgba(192,132,252,.4)"][w];ctx.lineWidth=2;ctx.beginPath();
+   for(let x=0;x<=W;x+=4){const y=H*0.72+Math.sin(x*0.02+t*(2+w)+w*2)*(16+w*9)*Math.exp(-x/W*0.7);x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();}
+  // spring-mass left
+  const cx=W*0.28,top=34,osc=Math.sin(t*3.2)*22,massY=H*0.52+osc;
+  ctx.strokeStyle="#7dd3fc";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx-70,top);ctx.lineTo(cx+70,top);ctx.stroke();
+  ctx.strokeStyle="#34d399";ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(cx,top);
+  const coils=7,seg=(massY-26-top)/(coils*2);
+  for(let i=1;i<coils*2;i++)ctx.lineTo(cx+(i%2?26:-26),top+seg*i);
+  ctx.lineTo(cx,massY-26);ctx.stroke();
+  const g=ctx.createRadialGradient(cx-14,massY-14,4,cx,massY,44);g.addColorStop(0,"#a7f3d0");g.addColorStop(0.5,"#34d399");g.addColorStop(1,"#065f46");
+  ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(cx-46,massY-26,92,52,12);ctx.fill();
+  ctx.fillStyle="#052e22";ctx.font="bold 15px system-ui";ctx.textAlign="center";ctx.fillText("m",cx,massY+5);
+  // rotor right: shaft orbit
+  const rx=W*0.72,ry=H*0.46,R=Math.min(78,H*0.3);
+  ctx.strokeStyle="rgba(192,132,252,.55)";ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(rx,ry,R,0,7);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle="rgba(125,211,252,.35)";ctx.beginPath();ctx.moveTo(rx-R-26,ry);ctx.lineTo(rx+R+26,ry);ctx.moveTo(rx,ry-R-16);ctx.lineTo(rx,ry+R+16);ctx.stroke();
+  const a=t*2.6,ox=rx+Math.cos(a)*R*0.42,oy=ry+Math.sin(a)*R*0.42;
+  ctx.strokeStyle="#c084fc";ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(rx,ry,R*0.42,0,7);ctx.stroke();
+  const g2=ctx.createRadialGradient(ox-10,oy-10,3,ox,oy,34);g2.addColorStop(0,"#e9d5ff");g2.addColorStop(0.55,"#c084fc");g2.addColorStop(1,"#6b21a8");
+  ctx.fillStyle=g2;ctx.beginPath();ctx.arc(ox,oy,30,0,7);ctx.fill();
+  ctx.fillStyle="#2e1065";ctx.font="bold 13px system-ui";ctx.fillText("Ω",ox,oy+4);
+  // unbalance dot
+  ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(ox+Math.cos(a)*22,oy+Math.sin(a)*22,6,0,7);ctx.fill();
+  // particles
+  for(let i=0;i<26;i++){const px=(i*97+t*(14+i%5*6))%W,py=(i*53+Math.sin(t+i)*18+H)%H;
+   ctx.fillStyle=i%3?"rgba(125,211,252,.65)":"rgba(52,211,153,.7)";ctx.beginPath();ctx.arc(px,py,1.8,0,7);ctx.fill();}
+  if(!reduced&&!document.hidden&&heroVisible)raf=requestAnimationFrame(frame);
+ }
+ raf=requestAnimationFrame(frame);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!reduced){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}});
+})();
+// init
+const qLang=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
+setLang(qLang==="en"?"en":"ar");
+logEv("بدأ مختبر LAB 26 — اللوحة حية","LAB 26 started — dashboard live");
+sabMsg(lang==="ar"?"مرحباً! أنا صابونة AI. اسألني عن بياناتك الحية: التردد الطبيعي، العزل والرنين، أنماط درجتي الحرية، العارضة، سرعة Jeffcott الحرجة، الموازنة، أو تحليل CSV. تعليمي فقط.":"Hi! I am Sabouna AI. Ask me about your live data: natural frequency, isolation and resonance, 2DOF modes, beam, Jeffcott critical speed, balancing, or CSV analysis. Educational only.","sab");
+</script>
+</body>
+</html>

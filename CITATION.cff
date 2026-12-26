@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 26 — Mechanical Vibrations & Rotordynamics Lab"
+abstract: "Interactive bilingual educational university lab (MURTAZA ENGINEERING & TECHNOLOGY LABS): SDOF damped free response, harmonic and base excitation transmissibility and isolation, two-degree-of-freedom modes and Den Hartog absorber, Euler-Bernoulli beam frequencies and mode shapes, simplified Jeffcott rotor critical speed and unbalance response, single and two-plane influence-coefficient balancing, and strict CSV measurement analysis with log-decrement damping estimation. Simplified models are labelled with documented limits. Educational only: not machine design or rotor safety assessment."
+type: software
+authors:
+  - name: "Mortada"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-26"
+url: "https://murtaza-omr.github.io/lab-mechanical-vibrations/"
+repository-code: "https://github.com/Murtaza-omr/lab-mechanical-vibrations"
+license: MIT
+keywords:
+  - mechanical vibrations
+  - rotordynamics
+  - Jeffcott rotor
+  - transmissibility
+  - balancing
+  - log decrement
